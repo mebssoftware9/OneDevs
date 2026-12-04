@@ -17,13 +17,14 @@ data class SymbolEntry(val id: String, val name: String, val tags: String = "", 
  */
 class SymbolIndex(entries: List<SymbolEntry>, aliases: Map<String, Set<String>> = emptyMap()) {
 
-    private class Item(val entry: SymbolEntry, val names: List<String>, val tags: List<String>)
+    private class Item(val entry: SymbolEntry, val names: List<String>, val tags: List<String>, val used: Boolean)
 
     private val items: List<Item> = entries.map { e ->
         Item(
             entry = e,
             names = (listOf(e.name) + aliases[e.id].orEmpty()).map(::fold).distinct(),
             tags = e.tags.split(' ').filter(String::isNotBlank).map(::fold),
+            used = e.id in aliases,
         )
     }
 
@@ -32,15 +33,24 @@ class SymbolIndex(entries: List<SymbolEntry>, aliases: Map<String, Set<String>> 
     /**
      * Best matches first: the whole name, then a name that starts with the
      * query, then a word in a name that does, then a tag, then anywhere in a
-     * name. Shorter names win ties, because "cat" should come before
-     * "catapult".
+     * name. Among equal matches, a symbol the vocabulary already uses comes
+     * first: Mulberry has three drawings called "eat", and the one on the
+     * board is the one a grown-up expects to see. Then shorter names, because
+     * "cat" should come before "catapult".
      */
     fun search(query: String, limit: Int = 120): List<SymbolEntry> {
         val q = fold(query).trim()
         if (q.isEmpty()) return emptyList()
         return items.asSequence()
             .mapNotNull { item -> rank(item, q)?.let { it to item } }
-            .sortedWith(compareBy({ it.first }, { it.second.entry.name.length }, { it.second.entry.name }))
+            .sortedWith(
+                compareBy(
+                    { it.first },
+                    { !it.second.used },
+                    { it.second.entry.name.length },
+                    { it.second.entry.name },
+                ),
+            )
             .take(limit)
             .map { it.second.entry }
             .toList()

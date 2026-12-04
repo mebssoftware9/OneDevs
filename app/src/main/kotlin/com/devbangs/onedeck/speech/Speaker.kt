@@ -65,7 +65,15 @@ class Speaker(context: Context) : TextToSpeech.OnInitListener {
             state.value = State.MissingVoice
             return
         }
-        voices().firstOrNull { it.name == voiceName }?.let { engine.voice = it }
+        // The chosen voice; else the engine's own default if it works offline;
+        // else the best offline voice. Some engines default to a network voice,
+        // which would go quiet the moment the phone loses signal.
+        val offline = voices()
+        val current = runCatching { engine.voice }.getOrNull()
+        val pick = offline.firstOrNull { it.name == voiceName }
+            ?: current?.takeIf { now -> offline.any { it.name == now.name } }
+            ?: offline.firstOrNull()
+        if (pick != null && pick.name != current?.name) engine.voice = pick
         state.value = State.Ready
     }
 

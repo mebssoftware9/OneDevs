@@ -28,6 +28,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLocale
 import androidx.compose.ui.res.stringResource
@@ -48,6 +49,7 @@ import com.devbangs.onedeck.ui.edit.SwitchRow
 import com.devbangs.onedeck.ui.talk.startFirst
 import com.devbangs.onedeck.ui.theme.oneDeckColors
 import java.time.LocalDate
+import kotlin.math.roundToInt
 import kotlinx.coroutines.launch
 
 /** Reached only from editing, so only by someone who held the lock. */
@@ -197,11 +199,16 @@ private fun SliderRow(label: String, value: Float, onChange: (Float) -> Unit, on
         }
         Slider(
             value = value,
-            onValueChange = { onChange((it * 10).toInt() / 10f) },
+            onValueChange = { onChange((it * 10).roundToInt() / 10f) },
             onValueChangeFinished = onDone,
             valueRange = 0.5f..2f,
             steps = 14,
-            colors = SliderDefaults.colors(inactiveTrackColor = oneDeckColors.well),
+            // It still stops at every tenth; fifteen dots along the track only add noise.
+            colors = SliderDefaults.colors(
+                inactiveTrackColor = oneDeckColors.well,
+                activeTickColor = Color.Transparent,
+                inactiveTickColor = Color.Transparent,
+            ),
         )
     }
 }

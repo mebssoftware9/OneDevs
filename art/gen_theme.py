@@ -173,7 +173,11 @@ BRAND_TINT_DARK = over(DARK["primary"], DARK["surface"], 0.20)
 WORD_CLASSES = {"people": "#F2C200", "action": "#2FA84F", "describe": "#2F7FE0",
                 "thing": "#F28A1E", "social": "#E0569B", "question": "#8C5BD8",
                 "negate": "#E23B3B", "little": "#8A93A3", "folder": "#14A3A8"}
-FILL_TONE_LIGHT, FILL_TONE_DARK = 87, 30
+# The symbols are black line art drawn for a light ground, so a dark cell
+# would swallow the outline of every question mark and box. In the dark theme
+# the page and the controls go dark, and the cells drop to a middle tone that
+# still carries black lines and dark labels.
+FILL_TONE_LIGHT, FILL_TONE_DARK = 87, 70
 # One chroma for every class too. Left to the gamut, green and teal came out
 # neon beside a pale blue, and the loudest colour on a board should not be an
 # accident of which hues sRGB happens to reach.
@@ -193,13 +197,14 @@ for key, seed in WORD_CLASSES.items():
     seed_chroma = float(np.hypot(*rgb_to_lab([int(seed[i:i + 2], 16) for i in (1, 3, 5)])[1:]))
     ramp = fixed(seed, min(FILL_CHROMA, seed_chroma))
     WORDS_LIGHT[key] = (ramp[FILL_TONE_LIGHT], LIGHT["onSurface"])
-    WORDS_DARK[key] = (ramp[FILL_TONE_DARK], DARK["onSurface"])
+    WORDS_DARK[key] = (ramp[FILL_TONE_DARK], LIGHT["onSurface"])
 for label, table, page in (("light", WORDS_LIGHT, PAGE_LIGHT), ("dark", WORDS_DARK, PAGE_DARK)):
     for key, (fill, ink) in table.items():
         # 7:1, not 4.5: a label on a cell is often read at arm's length, by
         # someone glancing over while the child talks.
         assert contrast(ink, fill) >= 7.0, f"{label} {key}: label {contrast(ink, fill):.2f}:1 on its fill"
         assert delta_e(fill, page) >= 8, f"{label} {key}: fill {fill} disappears into the page"
+        assert contrast("#000000", fill) >= 7.0, f"{label} {key}: a symbol's black outline is lost on {fill}"
     keys = list(table)
     for i, a in enumerate(keys):
         for b in keys[i + 1:]:

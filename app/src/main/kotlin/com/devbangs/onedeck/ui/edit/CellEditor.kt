@@ -195,7 +195,10 @@ fun CellEditor(model: TalkModel, deck: Deck, draft: Draft) {
             }
 
             Group(stringResource(R.string.edit_picture)) {
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                // A flow, not a row: in French "Utiliser une photo" does not
+                // fit beside the symbol button on a small phone, and a pill
+                // squeezed into what is left breaks its words apart.
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     PillButton(
                         label = stringResource(R.string.edit_find_symbol),
                         icon = R.drawable.ic_magnifying_glass,
@@ -208,16 +211,15 @@ fun CellEditor(model: TalkModel, deck: Deck, draft: Draft) {
                             photo.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
                         },
                     )
-                }
-                if (cell.symbol != null || cell.photo != null) {
-                    Spacer(Modifier.height(8.dp))
-                    PillButton(
-                        label = stringResource(R.string.edit_no_picture),
-                        icon = R.drawable.ic_trash,
-                        onClick = { model.changeDraft(cell.copy(symbol = null, photo = null)) },
-                        fill = oneDeckColors.well,
-                        ink = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
+                    if (cell.symbol != null || cell.photo != null) {
+                        PillButton(
+                            label = stringResource(R.string.edit_no_picture),
+                            icon = R.drawable.ic_trash,
+                            onClick = { model.changeDraft(cell.copy(symbol = null, photo = null)) },
+                            fill = oneDeckColors.well,
+                            ink = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
                 }
             }
 
@@ -236,7 +238,7 @@ fun CellEditor(model: TalkModel, deck: Deck, draft: Draft) {
                 )
                 if (!draft.isNew) {
                     Spacer(Modifier.height(8.dp))
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         PillButton(
                             label = stringResource(R.string.edit_move_earlier),
                             icon = R.drawable.ic_caret_left,

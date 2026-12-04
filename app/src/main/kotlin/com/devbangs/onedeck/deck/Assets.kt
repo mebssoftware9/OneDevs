@@ -22,8 +22,12 @@ object Assets {
         context.assets.open("vocabulary/starter.json").bufferedReader().use { it.readText() },
     )
 
-    /** The starter, in the language closest to the phone's. */
-    fun starterFor(context: Context, locale: Locale = Locale.getDefault()): Deck =
+    /**
+     * The starter, in the language closest to the phone's: the one Android
+     * resolved for this app's resources, so the board starts in the same
+     * language as the menus around it.
+     */
+    fun starterFor(context: Context, locale: Locale = context.resources.configuration.locales[0]): Deck =
         starter(context).withLanguage(BoardLanguage.closestTo(locale))
 
     suspend fun symbolIndex(context: Context): SymbolIndex = withContext(Dispatchers.IO) {

@@ -112,7 +112,8 @@ class SymbolIndexTest {
     @Test
     fun `whole names come first, then starts, then words, then tags`() {
         assertEquals(listOf("m_cat", "m_catapult", "m_black_cat"), index.search("cat").map { it.id })
-        assertEquals(listOf("m_cat", "m_dog"), index.search("pet").map { it.id })
+        // Both only match by tag; dog is on the board (it has aliases), so it leads.
+        assertEquals(listOf("m_dog", "m_cat"), index.search("pet").map { it.id })
     }
 
     @Test
@@ -125,6 +126,15 @@ class SymbolIndexTest {
     fun `words from the vocabulary find symbols named in English`() {
         assertEquals("m_dog", index.search("perro").first().id)
         assertEquals("m_dog", index.search("chien").first().id)
+    }
+
+    @Test
+    fun `the drawing the vocabulary uses comes first among equals`() {
+        val drawings = SymbolIndex(
+            listOf(SymbolEntry("m_eat_1", "eat"), SymbolEntry("m_eat_2", "eat"), SymbolEntry("m_eat", "eat")),
+            aliases = mapOf("m_eat" to setOf("comer")),
+        )
+        assertEquals("m_eat", drawings.search("eat").first().id)
     }
 
     @Test

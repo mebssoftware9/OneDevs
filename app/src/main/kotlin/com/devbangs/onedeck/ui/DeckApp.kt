@@ -25,7 +25,7 @@ import com.devbangs.onedeck.ui.theme.oneDeckColors
  * step away from it and back is always the way home.
  */
 @Composable
-fun DeckApp(model: TalkModel = viewModel()) {
+fun DeckApp(model: TalkModel = viewModel(factory = TalkModel.Factory)) {
     val stored by model.store.deck.collectAsStateWithLifecycle()
     // The splash is held until the deck has loaded, so this is never seen empty.
     val deck = stored ?: return

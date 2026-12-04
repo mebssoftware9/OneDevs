@@ -119,15 +119,15 @@ internal val wordsLight = WordPalette(
 )
 
 internal val wordsDark = WordPalette(
-    people = WordTone(fill = Color(0xFF584400), onFill = Color(0xFFF1F1F1)),
-    action = WordTone(fill = Color(0xFF03531F), onFill = Color(0xFFF1F1F1)),
-    describe = WordTone(fill = Color(0xFF004787), onFill = Color(0xFFF1F1F1)),
-    thing = WordTone(fill = Color(0xFF6C3A06), onFill = Color(0xFFF1F1F1)),
-    social = WordTone(fill = Color(0xFF7C2652), onFill = Color(0xFFF1F1F1)),
-    question = WordTone(fill = Color(0xFF54397A), onFill = Color(0xFFF1F1F1)),
-    negate = WordTone(fill = Color(0xFF7E2B26), onFill = Color(0xFFF1F1F1)),
-    little = WordTone(fill = Color(0xFF3F4755), onFill = Color(0xFFF1F1F1)),
-    folder = WordTone(fill = Color(0xFF004F52), onFill = Color(0xFFF1F1F1)),
+    people = WordTone(fill = Color(0xFFC6A85E), onFill = Color(0xFF1B1B1B)),
+    action = WordTone(fill = Color(0xFF76BB7E), onFill = Color(0xFF1B1B1B)),
+    describe = WordTone(fill = Color(0xFF87ABF6), onFill = Color(0xFF1B1B1B)),
+    thing = WordTone(fill = Color(0xFFDE9D67), onFill = Color(0xFF1B1B1B)),
+    social = WordTone(fill = Color(0xFFED8EB8), onFill = Color(0xFF1B1B1B)),
+    question = WordTone(fill = Color(0xFFBE9DE7), onFill = Color(0xFF1B1B1B)),
+    negate = WordTone(fill = Color(0xFFF29185), onFill = Color(0xFF1B1B1B)),
+    little = WordTone(fill = Color(0xFFA3ACBC), onFill = Color(0xFF1B1B1B)),
+    folder = WordTone(fill = Color(0xFF3FBCC1), onFill = Color(0xFF1B1B1B)),
 )
 
 internal val lightScheme = lightColorScheme(

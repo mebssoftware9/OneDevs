@@ -156,12 +156,15 @@ private fun MessageBar(model: TalkModel) {
             }
             Spacer(Modifier.width(8.dp))
             if (message.isEmpty) {
-                Text(
+                // Shrinks to fit rather than cut off: the longer languages and
+                // narrow phones would otherwise lose the half that says how to speak.
+                val hint = MaterialTheme.typography.bodyMedium
+                BasicText(
                     text = stringResource(R.string.talk_message_empty),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = scheme.onSurfaceVariant,
+                    style = hint.copy(color = scheme.onSurfaceVariant),
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
+                    autoSize = TextAutoSize.StepBased(minFontSize = 10.sp, maxFontSize = hint.fontSize),
                 )
             } else {
                 LazyRow(state = list, horizontalArrangement = Arrangement.spacedBy(4.dp), modifier = Modifier.fillMaxHeight()) {

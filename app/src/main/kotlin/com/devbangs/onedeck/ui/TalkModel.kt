@@ -5,6 +5,9 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.viewmodel.initializer
+import androidx.lifecycle.viewmodel.viewModelFactory
 import com.devbangs.onedeck.OneDeckApplication
 import com.devbangs.onedeck.deck.Assets
 import com.devbangs.onedeck.deck.Board
@@ -33,6 +36,18 @@ data class Draft(val boardId: String, val cell: Cell, val isNew: Boolean)
  * A ViewModel so that turning the phone does not empty a half-built sentence.
  */
 class TalkModel(application: Application) : AndroidViewModel(application) {
+
+    companion object {
+        /**
+         * Builds the model from the Application this activity belongs to, as
+         * the creation extras name it, rather than one a factory kept from
+         * earlier. On a phone they are the same object; in tests, where many
+         * Applications come and go in one process, they are not.
+         */
+        val Factory = viewModelFactory {
+            initializer { TalkModel(this[ViewModelProvider.AndroidViewModelFactory.APPLICATION_KEY]!!) }
+        }
+    }
 
     private val app = application as OneDeckApplication
     val store = app.deck
