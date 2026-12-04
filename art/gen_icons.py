@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate OneDevs launcher + splash assets from the master artwork.
+"""Generate OneDeck launcher + splash assets from the master artwork.
 
 The original pixels ship unchanged: the launcher shows icon_master.png framed
 exactly as the Play Store icon is, with the mark matted out onto its own layer

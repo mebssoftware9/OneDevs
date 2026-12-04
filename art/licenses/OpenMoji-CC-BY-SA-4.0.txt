@@ -1,0 +1,9 @@
+OpenMoji 15.1.0
+All emojis designed by OpenMoji, the open-source emoji and icon project.
+https://openmoji.org
+
+Licensed under the Creative Commons Attribution-ShareAlike 4.0 International
+licence: https://creativecommons.org/licenses/by-sa/4.0/
+
+They ship as WebP images rendered from the published SVG files. The drawings
+themselves are unchanged.

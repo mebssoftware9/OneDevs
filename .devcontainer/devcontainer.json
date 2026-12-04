@@ -1,5 +1,5 @@
 {
-  "name": "OneDevs Android",
+  "name": "OneDeck Android",
   "image": "mcr.microsoft.com/devcontainers/java:21-bookworm",
   "features": {
     "ghcr.io/devcontainers/features/android-sdk:1": {},

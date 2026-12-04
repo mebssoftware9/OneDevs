@@ -1,17 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  The pre-Android-12 half of the backup configuration. dataExtractionRules
-  covers 12 and above; minSdk is 26, so without this a device on 8 through 11
-  has no rules at all. Both files say the same thing: nothing leaves.
-
-  allowBackup is already false, so cloud backup is off regardless. This is what
-  governs the case where that changes, and what lint requires alongside its
-  modern counterpart.
+  The pre-Android-12 half of the backup configuration; data_extraction_rules
+  covers 12 and above. Both say the same thing: the vocabulary, the version of
+  it before the last change, its photos, and the talk settings. Nothing else.
 -->
 <full-backup-content>
-    <exclude domain="root" path="." />
-    <exclude domain="file" path="." />
-    <exclude domain="database" path="." />
-    <exclude domain="sharedpref" path="." />
-    <exclude domain="external" path="." />
+    <include domain="file" path="deck.json" />
+    <include domain="file" path="deck.json.bak" />
+    <include domain="file" path="photos/" />
+    <include domain="sharedpref" path="settings.xml" />
 </full-backup-content>

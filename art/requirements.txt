@@ -3,3 +3,5 @@
 #   pip install -r art/requirements.txt
 numpy>=1.26
 pillow>=10.2
+# gen_symbols.py only, which CI does not run: it renders the symbol SVGs.
+cairosvg>=2.7

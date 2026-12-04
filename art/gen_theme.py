@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Generate the OneDevs colour system from the brand artwork.
+"""Generate the OneDeck colour system from the brand artwork.
 
-Three decisions make this scheme OneDevs' rather than Material's default.
+Three decisions make this scheme OneDeck's rather than Material's default.
 
 Surfaces are absolute. Pure #FFFFFF in light, pure #000000 in dark. M3's
 generated neutrals land on tone 99/10 and carry the seed's chroma, which is
@@ -27,17 +27,17 @@ import pathlib
 import numpy as np
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-OUT = ROOT / "app/src/main/kotlin/com/devbangs/onedevs/ui/theme/Color.kt"
+OUT = ROOT / "app/src/main/kotlin/com/devbangs/onedeck/ui/theme/Color.kt"
 
 # Measured off art/source/icon_master.png. BRAND_NAVY is the icon's container,
-# reused for DevBot's plate and the splash icon background so the app and the
+# reused for the splash icon background so the app and the
 # launcher share one deep colour.
 BRAND_NAVY = "#03106B"
 BRAND_HUE = ((0, 303.5), (12, 302.9), (45, 295.7), (55, 284.7), (60, 281.1), (100, 277.0))
 BRAND_CHROMA = 95.0
 SUPPORT_HUE_SEED = "#348DFC"               # the mark's bright face — keeps secondary blue, not violet
 SUPPORT_CHROMA = 26.0                      # muted blue siblings, never cyan
-SEEDS = {"tertiary": "#D3A031", "error": "#B3261E"}   # DevCoin gold, error red
+SEEDS = {"tertiary": "#D3A031", "error": "#B3261E"}   # warm gold, error red
 
 MX = np.array([[.4124564, .3575761, .1804375],
                [.2126729, .7151522, .0721750],
@@ -95,7 +95,7 @@ def contrast(x, y):
 
 P = brand(BRAND_CHROMA)          # primary: the glyph's blue
 S = fixed(SUPPORT_HUE_SEED, SUPPORT_CHROMA)   # secondary: blue-grey, drained of chroma
-T = fixed(SEEDS["tertiary"])     # tertiary: DevCoin gold
+T = fixed(SEEDS["tertiary"])     # tertiary: warm gold
 E = fixed(SEEDS["error"])
 N = fixed("#000000", 0)          # neutral: chroma 0, no cast in either theme
 
@@ -160,51 +160,56 @@ def over(fg, bg, alpha):
 BRAND_TINT_LIGHT = over(LIGHT["primary"], LIGHT["surface"], 0.05)
 BRAND_TINT_DARK = over(DARK["primary"], DARK["surface"], 0.20)
 
-# Per-function accents. Different products are allowed to look different, but
-# they are still generated rather than pasted: each seed is run through the same
-# tone machinery as the brand, so every accent inherits the same contrast floor
-# and the same light/dark behaviour. Seeds are measured off the product mockups.
-ACCENTS = {"testing": "#2189FC", "mission": "#A968FC", "live": "#24DBA5",
-           "feedback": "#5F53EB", "community": "#2AB2BF",
-           # The Lab needs seven distinguishable layers and five was not
-           # enough. These two are also the app's first real warning and
-           # danger tones, which it will want elsewhere.
-           "caution": "#F59E0B", "critical": "#F43F5E"}
+# Word classes. Every cell is filled with its class's colour, after the
+# Fitzgerald key speech therapists teach with: people yellow, actions green,
+# describing words blue, things orange, social words pink, questions purple,
+# "no" words red, and the little words (in, on, this) grey. A child learns
+# where the doing words live long before reading any of them, and a therapist
+# reads a board at a glance. Folders are teal and drawn with a tab, so a cell
+# that opens a board never looks like a cell that says a word.
+#
+# The seeds only fix each hue. The fill is the same tone for every class, so no
+# class shouts over another, and the label on it is the page's own ink.
+WORD_CLASSES = {"people": "#F2C200", "action": "#2FA84F", "describe": "#2F7FE0",
+                "thing": "#F28A1E", "social": "#E0569B", "question": "#8C5BD8",
+                "negate": "#E23B3B", "little": "#8A93A3", "folder": "#14A3A8"}
+FILL_TONE_LIGHT, FILL_TONE_DARK = 87, 30
+# One chroma for every class too. Left to the gamut, green and teal came out
+# neon beside a pale blue, and the loudest colour on a board should not be an
+# accident of which hues sRGB happens to reach.
+FILL_CHROMA = 42
+PAGE_LIGHT, PAGE_DARK = "#F1F3F6", "#000000"   # Theme.kt's page, which cells sit on
 
-def vivid_on(seed, bg, floor=4.5):
-    """The most saturated tone of this hue that still carries a label on bg.
 
-    Most saturated means closest to bg in lightness while still clearing the
-    floor, so the search runs down the tone scale on a light background and up
-    it on a dark one. Picking by contrast rather than by eye is what stops an
-    accent shipping a label nobody can read: the mockups' own mint green does
-    not carry white text at any size.
-    """
-    p = fixed(seed)
-    bg_is_dark = contrast(bg, WHITE) > contrast(bg, BLACK)
-    for t in sorted(TONES, reverse=not bg_is_dark):
-        if contrast(p[t], bg) >= floor:
-            return p[t]
-    raise AssertionError(f"no tone of {seed} reaches {floor}:1 on {bg}")
+def delta_e(x, y):
+    """CIE76 distance: how different two fills look, as opposed to how bright."""
+    lab = lambda hx: rgb_to_lab([int(hx[i:i + 2], 16) for i in (1, 3, 5)])
+    return float(np.linalg.norm(lab(x) - lab(y)))
 
-ACCENT_LIGHT, ACCENT_DARK = {}, {}
-for key, seed in ACCENTS.items():
-    lo = vivid_on(seed, WHITE)
-    # In dark the label is the accent's own darkest tone rather than pure black,
-    # so the solid is chosen against that label and not against the page.
-    do_on = fixed(seed)[10]
-    do = vivid_on(seed, do_on)
-    ACCENT_LIGHT[key] = (lo, WHITE, over(lo, WHITE, 0.07))
-    ACCENT_DARK[key] = (do, do_on, over(do, BLACK, 0.22))
-    for label, (solid, on, tint), page in (("light", ACCENT_LIGHT[key], WHITE), ("dark", ACCENT_DARK[key], BLACK)):
-        assert contrast(on, solid) >= 4.5, f"{label} {key}: label unreadable on the accent"
-        assert contrast(solid, tint) >= 3.0, f"{label} {key}: accent lost on its own tint"
-        assert contrast(tint, page) >= 1.05, f"{label} {key}: tint vanishes into the page"
-print("accents:", {k: v[0] for k, v in ACCENT_LIGHT.items()}, "|", {k: v[0] for k, v in ACCENT_DARK.items()})
-print("tints  :", {k: v[2] for k, v in ACCENT_LIGHT.items()}, "|", {k: v[2] for k, v in ACCENT_DARK.items()})
 
-# DevBot's plate carries his white shell in both themes.
-assert contrast("#FFFFFF", BRAND_NAVY) >= 4.5, "DevBot plate too light for the shell"
+WORDS_LIGHT, WORDS_DARK = {}, {}
+for key, seed in WORD_CLASSES.items():
+    # Capped, never raised: grey stays grey.
+    seed_chroma = float(np.hypot(*rgb_to_lab([int(seed[i:i + 2], 16) for i in (1, 3, 5)])[1:]))
+    ramp = fixed(seed, min(FILL_CHROMA, seed_chroma))
+    WORDS_LIGHT[key] = (ramp[FILL_TONE_LIGHT], LIGHT["onSurface"])
+    WORDS_DARK[key] = (ramp[FILL_TONE_DARK], DARK["onSurface"])
+for label, table, page in (("light", WORDS_LIGHT, PAGE_LIGHT), ("dark", WORDS_DARK, PAGE_DARK)):
+    for key, (fill, ink) in table.items():
+        # 7:1, not 4.5: a label on a cell is often read at arm's length, by
+        # someone glancing over while the child talks.
+        assert contrast(ink, fill) >= 7.0, f"{label} {key}: label {contrast(ink, fill):.2f}:1 on its fill"
+        assert delta_e(fill, page) >= 8, f"{label} {key}: fill {fill} disappears into the page"
+    keys = list(table)
+    for i, a in enumerate(keys):
+        for b in keys[i + 1:]:
+            d = delta_e(table[a][0], table[b][0])
+            assert d >= 9, f"{label}: {a} and {b} are too alike ({d:.1f})"
+print("words light:", {k: v[0] for k, v in WORDS_LIGHT.items()})
+print("words dark :", {k: v[0] for k, v in WORDS_DARK.items()})
+
+# The splash disc carries the white mark in both themes.
+assert contrast("#FFFFFF", BRAND_NAVY) >= 4.5, "splash disc too light for the mark"
 # Whatever sits on the tint has to stay readable on it.
 assert contrast(LIGHT["onSurface"], BRAND_TINT_LIGHT) >= 4.5, "light tint too dark for onSurface"
 assert contrast(DARK["onSurface"], BRAND_TINT_DARK) >= 4.5, "dark tint too light for onSurface"
@@ -221,25 +226,15 @@ print(f"contrast: {2 * len(PAIRS)} pairs pass WCAG AA")
 print(f"light primary {LIGHT['primary']} on white {contrast(LIGHT['primary'], WHITE):.2f}:1")
 print(f"dark  primary {DARK['primary']} on black {contrast(DARK['primary'], BLACK):.2f}:1")
 
-def accent_kt():
-    rows = []
-    for key in ACCENTS:
-        for label, table in (("Light", ACCENT_LIGHT), ("Dark", ACCENT_DARK)):
-            solid, on, tint = table[key]
-            rows.append(
-                f"internal val accent{key.capitalize()}{label} = Accent(\n"
-                f"    solid = Color(0xFF{solid[1:]}),\n"
-                f"    onSolid = Color(0xFF{on[1:]}),\n"
-                f"    tint = Color(0xFF{tint[1:]}),\n)")
-    return "\n\n".join(rows)
+def words_kt(prefix, table):
+    rows = "".join(f"    {key} = WordTone(fill = Color(0xFF{fill[1:]}), onFill = Color(0xFF{ink[1:]})),\n"
+                   for key, (fill, ink) in table.items())
+    return f"internal val words{prefix} = WordPalette(\n{rows})"
 
-accent_block = ("/**\n"
-                " * One accent per launch action. The solid carries a glyph or a label, the\n"
-                " * tint backs the card, and onSolid is whatever stays readable on the solid.\n"
-                " * Generated, not chosen: the solid is the most saturated tone of the seed\n"
-                " * hue that still clears 4.5:1 against the page it sits on, which is why the\n"
-                " * live accent lands deeper than the mockup's mint -- mint carries no label.\n"
-                " */\n") + accent_kt()
+words_block = ("/**\n"
+               " * One fill per word class, after the Fitzgerald key. Every class shares one\n"
+               " * tone, so none shouts over another, and carries the page's ink at 7:1.\n"
+               " */\n") + words_kt("Light", WORDS_LIGHT) + "\n\n" + words_kt("Dark", WORDS_DARK)
 
 ORDER = list(LIGHT)
 def consts(sch, prefix):
@@ -249,13 +244,13 @@ def scheme(prefix, fn):
     return f"internal val {prefix}Scheme = {fn}(\n{rows})"
 
 OUT.parent.mkdir(parents=True, exist_ok=True)
-OUT.write_text(f'''package com.devbangs.onedevs.ui.theme
+OUT.write_text(f'''package com.devbangs.onedeck.ui.theme
 
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.ui.graphics.Color
 
-// Generated by art/gen_theme.py from the OneDevs master artwork. Do not edit by
+// Generated by art/gen_theme.py from the OneDeck master artwork. Do not edit by
 // hand. Surfaces are absolute — pure white and true black — the blue ramp
 // follows the mark's measured hue rather than one held hue, and surfaceTint
 // equals surface so no tonal overlay ever tints a surface. The generator
@@ -266,8 +261,8 @@ import androidx.compose.ui.graphics.Color
 {consts(DARK, "dark")}
 
 /**
- * The icon's container blue, measured off the master artwork. DevBot's plate and
- * the splash icon background share it, so the launcher and the app carry the
+ * The icon's container blue, measured off the master artwork. The splash icon
+ * background shares it, so the launcher and the app carry the
  * same deep colour. Fixed in both themes: the asset is a white shell, and this
  * is what it is legible against.
  */
@@ -278,12 +273,12 @@ internal val brandNavy = Color(0xFF{BRAND_NAVY[1:]})
  * on true black where the same 5% would be invisible. Material has no role for
  * "a container that is brand-coloured but is not a button", and reaching for
  * surfaceContainerHigh instead put a grey slab on a blue brand. Read this
- * through OneDevsTheme's LocalOneDevsColors rather than picking a side by hand.
+ * through OneDeckTheme's LocalOneDeckColors rather than picking a side by hand.
  */
 internal val brandTintLight = Color(0xFF{BRAND_TINT_LIGHT[1:]})
 internal val brandTintDark = Color(0xFF{BRAND_TINT_DARK[1:]})
 
-{accent_block}
+{words_block}
 
 {scheme("light", "lightColorScheme")}
 
@@ -300,7 +295,6 @@ for folder, sch in (("values", LIGHT), ("values-night", DARK)):
         '<?xml version="1.0" encoding="utf-8"?>\n'
         "<resources>\n"
         f'    <color name="window_background">#FF{sch["surface"][1:]}</color>\n'
-        f'    <color name="devbot_accent">#FF{sch["primary"][1:]}</color>\n'
         f'    <color name="brand_navy">#FF{BRAND_NAVY[1:]}</color>\n'
         "</resources>\n")
 print("window background light", LIGHT["surface"], "| dark", DARK["surface"])

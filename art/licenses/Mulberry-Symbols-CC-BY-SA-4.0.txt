@@ -1,0 +1,9 @@
+Mulberry Symbols 3.6.1
+Copyright (c) Steve Lee and contributors. https://mulberrysymbols.org
+
+The symbols on OneDeck's boards are Mulberry Symbols, licensed under the
+Creative Commons Attribution-ShareAlike 4.0 International licence:
+https://creativecommons.org/licenses/by-sa/4.0/
+
+They ship as WebP images rendered from the published SVG files. The drawings
+themselves are unchanged.

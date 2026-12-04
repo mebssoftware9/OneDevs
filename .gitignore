@@ -20,3 +20,9 @@ supabase/.temp/
 supabase/.branches/
 .env
 .db-url
+
+# Symbol downloads, kept between runs of art/gen_symbols.py.
+/art/.cache/
+
+# Python bytecode from running the art/ generators.
+__pycache__/

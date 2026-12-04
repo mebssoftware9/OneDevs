@@ -1,24 +1,9 @@
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import java.util.Properties
 
-// Backend configuration lives outside the repository. The publishable key is
-// public by design -- row-level security is what protects the data, not the
-// secrecy of this string -- but a key committed to a public repo is a key that
-// cannot be rotated without a commit, so it stays in an ignored file.
-//
-// A missing file is not an error. A fresh clone still builds; it just cannot
-// reach the backend until someone fills in secrets.properties.
-val secrets = Properties().apply {
-    val file = rootProject.file("secrets.properties")
-    if (file.exists()) file.inputStream().use { load(it) }
-}
-
-fun secret(key: String): String = secrets.getProperty(key).orEmpty()
-
 // The upload key that signs release bundles for Play, from keystore.properties
-// beside secrets.properties (both gitignored, as is every .jks). Without the
-// file a release still builds, unsigned, and Play refuses it -- so the file
-// is the difference, not a flag.
+// (gitignored, as is every .jks). Without the file a release still builds,
+// unsigned, and Play refuses it -- so the file is the difference, not a flag.
 val keystore = Properties().apply {
     val file = rootProject.file("keystore.properties")
     if (file.exists()) file.inputStream().use { load(it) }
@@ -31,26 +16,18 @@ plugins {
 }
 
 android {
-    namespace = "com.devbangs.onedevs"
+    namespace = "com.devbangs.onedeck"
     compileSdk = 37
 
     defaultConfig {
-        applicationId = "com.devbangs.onedevs"
+        // A new app, not a new version of OneDevs: a talking app for children
+        // is a different listing, a different audience and a different
+        // policy declaration, and starts its own version history.
+        applicationId = "com.devbangs.onedeck"
         minSdk = 26
         targetSdk = 37
-        versionCode = 3
-        versionName = "0.1.2"
-
-        buildConfigField("String", "SUPABASE_URL", "\"" + secret("SUPABASE_URL") + "\"")
-        buildConfigField("String", "SUPABASE_KEY", "\"" + secret("SUPABASE_KEY") + "\"")
-        buildConfigField(
-            "String",
-            "GOOGLE_WEB_CLIENT_ID",
-            "\"" + secret("GOOGLE_WEB_CLIENT_ID") + "\"",
-        )
-        // The Google Cloud project linked under Play Console > App integrity.
-        // Not a secret: it names the project and grants nothing.
-        buildConfigField("long", "PLAY_INTEGRITY_PROJECT", "343705040300L")
+        versionCode = 1
+        versionName = "0.1.0"
     }
 
     bundle {
@@ -83,19 +60,10 @@ android {
             // a translator to find them for us. Debug only -- they are test
             // instruments, not languages.
             isPseudoLocalesEnabled = true
-
-            // AdMob: Google's published test app and app open unit. A debug
-            // build never requests a live ad, so testing never earns or risks
-            // anything on the real account.
-            manifestPlaceholders["admobAppId"] = "ca-app-pub-3940256099942544~3347511713"
-            buildConfigField("String", "ADMOB_APP_OPEN_UNIT", "\"ca-app-pub-3940256099942544/9257395921\"")
         }
 
         release {
             signingConfig = signingConfigs.findByName("upload")
-            // AdMob: OneDevs' own app and app open unit, release builds only.
-            manifestPlaceholders["admobAppId"] = "ca-app-pub-9121922395304175~2304749572"
-            buildConfigField("String", "ADMOB_APP_OPEN_UNIT", "\"ca-app-pub-9121922395304175/3303894061\"")
             optimization {
                 enable = true
             }
@@ -119,6 +87,13 @@ android {
         // does not resolve @mipmap/ic_launcher from an unqualified mipmap-anydpi
         // folder, so lint's suggestion to merge it there breaks resource linking.
         disable += "ObsoleteSdkInt"
+
+        // "A newer version is available" is a fact about the calendar, not
+        // about this code: the same commit passes on Monday and fails on
+        // Tuesday because a library shipped. A gate has to judge the change in
+        // front of it, so upgrades are done on purpose rather than forced by
+        // whoever released last.
+        disable += listOf("GradleDependency", "NewerVersionAvailable", "AndroidGradlePluginVersion")
     }
 
     testOptions {
@@ -131,13 +106,9 @@ android {
     }
 
     buildFeatures {
+        // The version shown in Settings.
         buildConfig = true
         compose = true
-        // Sample rows for the board exist in debug only. The board has no
-        // backend yet, and a list component cannot be judged against an empty
-        // list -- but shipping invented apps would be worse than shipping none,
-        // so the compiler decides rather than a flag someone has to remember.
-        buildConfig = true
     }
 }
 
@@ -161,31 +132,11 @@ kotlin {
 }
 
 dependencies {
-    // Sign in with Google without a browser. Credential Manager shows the
-    // account sheet inside the app and returns an ID token, so there is no
-    // OAuth redirect and therefore no project URL for anyone to read.
-    implementation(libs.androidx.credentials)
-    implementation(libs.androidx.credentials.play.services)
-    implementation(libs.google.identity.googleid)
-
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.core.splashscreen)
     implementation(libs.androidx.activity.compose)
-    implementation(libs.androidx.navigation.compose)
-    implementation(libs.androidx.datastore)
-    implementation(libs.androidx.work)
     implementation(libs.kotlinx.serialization.json)
-    // One pooled HTTP/2 client for every call to Supabase; see Http.kt.
-    implementation(libs.okhttp)
-    implementation(libs.play.billing)
-    // Google Play's word that this is the real app on a genuine phone; see PlayIntegrityAttestor.
-    implementation(libs.play.integrity)
-    // One native ad on the Board for Community accounts, and Google's consent
-    // form wherever the law asks for one; see ads/Ads.kt.
-    implementation(libs.play.services.ads)
-    implementation(libs.google.ump)
     implementation(libs.androidx.lifecycle.viewmodel.compose)
-    implementation(libs.androidx.compose.material3.adaptive.navigation.suite)
     implementation(libs.androidx.lifecycle.runtime.compose)
 
     implementation(platform(libs.androidx.compose.bom))

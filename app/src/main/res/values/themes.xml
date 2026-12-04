@@ -3,11 +3,11 @@
          which art/gen_theme.py emits from the same palette as the Compose
          surface colour. They cannot drift apart, so the splash hands off to the
          first frame without a flash in either light or dark mode. -->
-    <style name="Theme.OneDevs" parent="android:Theme.Material.Light.NoActionBar">
+    <style name="Theme.OneDeck" parent="android:Theme.Material.Light.NoActionBar">
         <item name="android:windowBackground">@color/window_background</item>
     </style>
 
-    <style name="Theme.OneDevs.Starting" parent="Theme.SplashScreen">
+    <style name="Theme.OneDeck.Starting" parent="Theme.SplashScreen">
         <item name="windowSplashScreenBackground">@color/window_background</item>
         <item name="windowSplashScreenAnimatedIcon">@drawable/splash_icon</item>
         <!-- The mark ships on transparent, so the brand circle is drawn here
@@ -15,6 +15,6 @@
              square of artwork sitting on the page; with it the launcher and the
              splash show the same navy disc. -->
         <item name="windowSplashScreenIconBackgroundColor">@color/brand_navy</item>
-        <item name="postSplashScreenTheme">@style/Theme.OneDevs</item>
+        <item name="postSplashScreenTheme">@style/Theme.OneDeck</item>
     </style>
 </resources>

@@ -20,5 +20,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "OneDevs"
+rootProject.name = "OneDeck"
 include(":app")
