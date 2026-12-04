@@ -20,14 +20,15 @@ android {
     compileSdk = 37
 
     defaultConfig {
-        // A new app, not a new version of OneDevs: a talking app for children
-        // is a different listing, a different audience and a different
-        // policy declaration, and starts its own version history.
-        applicationId = "com.devbangs.onedeck"
+        // OneDeck ships as the next version of the OneDevs listing, so it keeps
+        // that app's id, its upload key, its testers and its version history.
+        // The code moved to com.devbangs.onedeck; the id people install by
+        // never changes.
+        applicationId = "com.devbangs.onedevs"
         minSdk = 26
         targetSdk = 37
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = 4
+        versionName = "0.2.0"
     }
 
     bundle {
@@ -54,6 +55,9 @@ android {
 
     buildTypes {
         debug {
+            // Installs beside the Play build rather than failing against its
+            // signature, and is labelled so the two are not confused.
+            applicationIdSuffix = ".debug"
             // en-XA accents every character and runs about 30% long; ar-XB
             // mirrors the layout. Between them they find truncation and
             // right-to-left mistakes on a real device, months before there is
@@ -102,6 +106,22 @@ android {
             // call should come back as a default rather than throwing and
             // being read as a failure in the thing under test.
             isReturnDefaultValues = true
+            // StoreShots renders the real screens under Robolectric, which
+            // needs the merged resources.
+            isIncludeAndroidResources = true
+            all { test ->
+                if (project.hasProperty("shots")) {
+                    // ./gradlew :app:testDebugUnitTest -Pshots renders the Play
+                    // screenshots and feature graphic into fastlane/metadata.
+                    test.filter.includeTestsMatching("*.StoreShots*")
+                    test.systemProperty("shots.dir", rootProject.file("fastlane/metadata/android").path)
+                    test.outputs.upToDateWhen { false }
+                } else {
+                    // Not part of the normal run: it downloads an Android
+                    // runtime, takes minutes and writes files.
+                    test.filter.excludeTestsMatching("*.StoreShots*")
+                }
+            }
         }
     }
 
@@ -147,4 +167,8 @@ dependencies {
     debugImplementation(libs.androidx.compose.ui.tooling)
 
     testImplementation(libs.junit)
+    testImplementation(libs.robolectric)
+    testImplementation(platform(libs.androidx.compose.bom))
+    testImplementation(libs.androidx.compose.ui.test.junit4)
+    debugImplementation(libs.androidx.compose.ui.test.manifest)
 }

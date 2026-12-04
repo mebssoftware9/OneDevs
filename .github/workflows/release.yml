@@ -1,0 +1,76 @@
+# Builds the Play bundle and an installable APK, both signed with the upload
+# key. The key never enters the repository: it lives in four repository
+# secrets, and this job writes it to the runner's temporary folder for the
+# length of the build. Run it from the Actions tab, or push a tag like v0.2.0;
+# the signed files come back as the run's "OneDeck-<version>" artifact.
+name: release
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Upload key
+        env:
+          UPLOAD_KEYSTORE_BASE64: ${{ secrets.UPLOAD_KEYSTORE_BASE64 }}
+          UPLOAD_STORE_PASSWORD: ${{ secrets.UPLOAD_STORE_PASSWORD }}
+          UPLOAD_KEY_ALIAS: ${{ secrets.UPLOAD_KEY_ALIAS }}
+          UPLOAD_KEY_PASSWORD: ${{ secrets.UPLOAD_KEY_PASSWORD }}
+        run: |
+          for name in UPLOAD_KEYSTORE_BASE64 UPLOAD_STORE_PASSWORD UPLOAD_KEY_ALIAS UPLOAD_KEY_PASSWORD; do
+            if [ -z "${!name}" ]; then
+              echo "::error::The $name secret is not set, so there is nothing to sign with."
+              exit 1
+            fi
+          done
+          echo "$UPLOAD_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/upload.jks"
+          # keystore.properties is a Java properties file, where a backslash
+          # escapes the next character; double them so a password keeps its own.
+          {
+            echo "storeFile=$RUNNER_TEMP/upload.jks"
+            echo "storePassword=${UPLOAD_STORE_PASSWORD//\\/\\\\}"
+            echo "keyAlias=${UPLOAD_KEY_ALIAS//\\/\\\\}"
+            echo "keyPassword=${UPLOAD_KEY_PASSWORD//\\/\\\\}"
+          } > keystore.properties
+
+      - run: ./gradlew :app:bundleRelease :app:assembleRelease --warning-mode all
+
+      # An unsigned bundle builds without complaint and is only refused at
+      # upload, so the signature is checked here instead.
+      - name: Signed with the upload key
+        id: version
+        run: |
+          aab=app/build/outputs/bundle/release/app-release.aab
+          apk=app/build/outputs/apk/release/app-release.apk
+          jarsigner -verify "$aab" | grep -q "jar verified" || { echo "::error::The bundle is not signed."; exit 1; }
+          apksigner="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)/apksigner"
+          "$apksigner" verify "$apk"
+          name=$(grep -oP 'versionName = "\K[^"]+' app/build.gradle.kts)
+          code=$(grep -oP 'versionCode = \K[0-9]+' app/build.gradle.kts)
+          mkdir dist
+          cp "$aab" "dist/OneDeck-$name-$code.aab"
+          cp "$apk" "dist/OneDeck-$name-$code.apk"
+          echo "name=$name-$code" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: OneDeck-${{ steps.version.outputs.name }}
+          path: dist/
+          if-no-files-found: error
+
+      - name: Forget the key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/upload.jks" keystore.properties

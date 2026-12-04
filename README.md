@@ -79,11 +79,40 @@ CC BY-SA 4.0) and [OpenMoji](https://openmoji.org) (CC BY-SA 4.0). Icons are
 [Phosphor](https://phosphoricons.com) (MIT) and the typeface is Geist (OFL).
 The full notices ship in the app under Settings, About.
 
+## Store listing and privacy
+
+`fastlane/metadata/android/<locale>/` holds the Google Play title, short and
+full description for English, Spanish, French and Portuguese, in the layout
+fastlane `supply` reads; each fits Play's length limits. Its `images/` folders
+hold the phone screenshots (1080×1920), a 10-inch tablet screenshot and the
+1024×500 feature graphic. They are rendered from the app itself, in each
+language, by `app/src/test/kotlin/com/devbangs/onedeck/StoreShots.kt` under
+Robolectric. That run is left out of the normal tests because it downloads an
+Android runtime and takes a few minutes:
+
+```bash
+./gradlew :app:testDebugUnitTest -Pshots
+```
+
+`docs/privacy.html` is the privacy policy the listing links to. It says what
+the code does: no account, no ads, no analytics, no internet permission, and
+data only in the app's storage, Android's own backup and backup files the
+person saves.
+
 ## Building
 
 ```bash
 ./gradlew :app:testDebugUnitTest :app:assembleDebug :app:lintDebug
 ```
 
+OneDeck is published as the next version of the OneDevs listing, so its
+application id stays `com.devbangs.onedevs` while the code lives in
+`com.devbangs.onedeck`. Debug builds add `.debug` to the id and are labelled
+"OneDeck debug", so they install beside the Play build on the same phone.
+
 Release builds are signed with the upload key named in `keystore.properties`
-(not committed).
+(gitignored, like every `.jks`). The `release` workflow does the same on
+GitHub: it writes the key from the repository secrets `UPLOAD_KEYSTORE_BASE64`,
+`UPLOAD_STORE_PASSWORD`, `UPLOAD_KEY_ALIAS` and `UPLOAD_KEY_PASSWORD`, builds
+the Play bundle and an APK, checks both are signed, and attaches them to the
+run as `OneDeck-<version>`. It runs from the Actions tab or on a `v*` tag.
