@@ -1,0 +1,2692 @@
+{
+ "version": 1,
+ "columns": 6,
+ "home": "core",
+ "boards": [
+  {
+   "id": "core",
+   "name": {
+    "en": "Core",
+    "es": "Principal",
+    "fr": "Principal",
+    "pt": "Principal"
+   },
+   "cells": [
+    {
+     "id": "i",
+     "class": "people",
+     "symbol": "o_1f64b",
+     "label": {
+      "en": "I",
+      "es": "yo",
+      "fr": "je",
+      "pt": "eu"
+     }
+    },
+    {
+     "id": "you",
+     "class": "people",
+     "symbol": "o_1faf5",
+     "label": {
+      "en": "you",
+      "es": "tú",
+      "fr": "tu",
+      "pt": "você"
+     }
+    },
+    {
+     "id": "want",
+     "class": "action",
+     "symbol": "o_1f932",
+     "label": {
+      "en": "want",
+      "es": "querer",
+      "fr": "vouloir",
+      "pt": "querer"
+     }
+    },
+    {
+     "id": "like",
+     "class": "action",
+     "symbol": "o_2764",
+     "label": {
+      "en": "like",
+      "es": "gustar",
+      "fr": "aimer",
+      "pt": "gostar"
+     }
+    },
+    {
+     "id": "go",
+     "class": "action",
+     "symbol": "m_go_verb",
+     "label": {
+      "en": "go",
+      "es": "ir",
+      "fr": "aller",
+      "pt": "ir"
+     }
+    },
+    {
+     "id": "stop",
+     "class": "negate",
+     "symbol": "o_1f6d1",
+     "label": {
+      "en": "stop",
+      "es": "parar",
+      "fr": "arrêter",
+      "pt": "parar"
+     }
+    },
+    {
+     "id": "more",
+     "class": "describe",
+     "symbol": "m_more",
+     "label": {
+      "en": "more",
+      "es": "más",
+      "fr": "encore",
+      "pt": "mais"
+     }
+    },
+    {
+     "id": "help",
+     "class": "action",
+     "symbol": "m_help_verb",
+     "label": {
+      "en": "help",
+      "es": "ayudar",
+      "fr": "aider",
+      "pt": "ajudar"
+     }
+    },
+    {
+     "id": "eat",
+     "class": "action",
+     "symbol": "m_eat_verb",
+     "label": {
+      "en": "eat",
+      "es": "comer",
+      "fr": "manger",
+      "pt": "comer"
+     }
+    },
+    {
+     "id": "drink",
+     "class": "action",
+     "symbol": "m_drink_verb",
+     "label": {
+      "en": "drink",
+      "es": "beber",
+      "fr": "boire",
+      "pt": "beber"
+     }
+    },
+    {
+     "id": "play",
+     "class": "action",
+     "symbol": "m_play_verb",
+     "label": {
+      "en": "play",
+      "es": "jugar",
+      "fr": "jouer",
+      "pt": "brincar"
+     }
+    },
+    {
+     "id": "finished",
+     "class": "social",
+     "symbol": "m_finish",
+     "label": {
+      "en": "all done",
+      "es": "terminado",
+      "fr": "fini",
+      "pt": "acabou"
+     }
+    },
+    {
+     "id": "yes",
+     "class": "social",
+     "symbol": "o_1f44d",
+     "label": {
+      "en": "yes",
+      "es": "sí",
+      "fr": "oui",
+      "pt": "sim"
+     }
+    },
+    {
+     "id": "no",
+     "class": "negate",
+     "symbol": "o_1f44e",
+     "label": {
+      "en": "no",
+      "es": "no",
+      "fr": "non",
+      "pt": "não"
+     }
+    },
+    {
+     "id": "different",
+     "class": "describe",
+     "symbol": "o_1f500",
+     "label": {
+      "en": "different",
+      "es": "diferente",
+      "fr": "différent",
+      "pt": "diferente"
+     }
+    },
+    {
+     "id": "look",
+     "class": "action",
+     "symbol": "m_look_verb",
+     "label": {
+      "en": "look",
+      "es": "mirar",
+      "fr": "regarder",
+      "pt": "olhar"
+     }
+    },
+    {
+     "id": "get",
+     "class": "action",
+     "symbol": "m_get_verb",
+     "label": {
+      "en": "get",
+      "es": "tomar",
+      "fr": "prendre",
+      "pt": "pegar"
+     }
+    },
+    {
+     "id": "open",
+     "class": "action",
+     "symbol": "m_open_verb",
+     "label": {
+      "en": "open",
+      "es": "abrir",
+      "fr": "ouvrir",
+      "pt": "abrir"
+     }
+    },
+    {
+     "id": "what",
+     "class": "question",
+     "symbol": "m_what",
+     "label": {
+      "en": "what",
+      "es": "qué",
+      "fr": "quoi",
+      "pt": "o que"
+     }
+    },
+    {
+     "id": "where",
+     "class": "question",
+     "symbol": "m_where",
+     "label": {
+      "en": "where",
+      "es": "dónde",
+      "fr": "où",
+      "pt": "onde"
+     }
+    },
+    {
+     "id": "who",
+     "class": "question",
+     "symbol": "m_who",
+     "label": {
+      "en": "who",
+      "es": "quién",
+      "fr": "qui",
+      "pt": "quem"
+     }
+    },
+    {
+     "id": "this",
+     "class": "little",
+     "symbol": "o_1f447",
+     "label": {
+      "en": "this",
+      "es": "esto",
+      "fr": "ceci",
+      "pt": "isto"
+     }
+    },
+    {
+     "id": "that",
+     "class": "little",
+     "symbol": "o_1f449",
+     "label": {
+      "en": "that",
+      "es": "eso",
+      "fr": "cela",
+      "pt": "aquilo"
+     }
+    },
+    {
+     "id": "toilet",
+     "class": "thing",
+     "symbol": "m_toilet_go_to_the",
+     "label": {
+      "en": "toilet",
+      "es": "baño",
+      "fr": "toilettes",
+      "pt": "banheiro"
+     }
+    },
+    {
+     "id": "good",
+     "class": "describe",
+     "symbol": "m_good",
+     "label": {
+      "en": "good",
+      "es": "bueno",
+      "fr": "bon",
+      "pt": "bom"
+     }
+    },
+    {
+     "id": "bad",
+     "class": "describe",
+     "symbol": "m_bad",
+     "label": {
+      "en": "bad",
+      "es": "malo",
+      "fr": "mauvais",
+      "pt": "ruim"
+     }
+    },
+    {
+     "id": "big",
+     "class": "describe",
+     "symbol": "m_large",
+     "label": {
+      "en": "big",
+      "es": "grande",
+      "fr": "grand",
+      "pt": "grande"
+     }
+    },
+    {
+     "id": "little",
+     "class": "describe",
+     "symbol": "m_little",
+     "label": {
+      "en": "little",
+      "es": "pequeño",
+      "fr": "petit",
+      "pt": "pequeno"
+     }
+    },
+    {
+     "id": "in",
+     "class": "little",
+     "symbol": "m_in",
+     "label": {
+      "en": "in",
+      "es": "dentro",
+      "fr": "dans",
+      "pt": "dentro"
+     }
+    },
+    {
+     "id": "on",
+     "class": "little",
+     "symbol": "m_on",
+     "label": {
+      "en": "on",
+      "es": "encima",
+      "fr": "sur",
+      "pt": "em cima"
+     }
+    },
+    {
+     "id": "folder-social",
+     "class": "folder",
+     "symbol": "o_1f4ac",
+     "opens": "social",
+     "label": {
+      "en": "Chat",
+      "es": "Charla",
+      "fr": "Discuter",
+      "pt": "Conversa"
+     }
+    },
+    {
+     "id": "folder-feelings",
+     "class": "folder",
+     "symbol": "o_1f60a",
+     "opens": "feelings",
+     "label": {
+      "en": "Feelings",
+      "es": "Emociones",
+      "fr": "Émotions",
+      "pt": "Sentimentos"
+     }
+    },
+    {
+     "id": "folder-people",
+     "class": "folder",
+     "symbol": "m_family",
+     "opens": "people",
+     "label": {
+      "en": "People",
+      "es": "Personas",
+      "fr": "Personnes",
+      "pt": "Pessoas"
+     }
+    },
+    {
+     "id": "folder-food",
+     "class": "folder",
+     "symbol": "o_1f37d",
+     "opens": "food",
+     "label": {
+      "en": "Food",
+      "es": "Comida",
+      "fr": "Nourriture",
+      "pt": "Comida"
+     }
+    },
+    {
+     "id": "folder-drinks",
+     "class": "folder",
+     "symbol": "o_1f964",
+     "opens": "drinks",
+     "label": {
+      "en": "Drinks",
+      "es": "Bebidas",
+      "fr": "Boissons",
+      "pt": "Bebidas"
+     }
+    },
+    {
+     "id": "folder-body",
+     "class": "folder",
+     "symbol": "m_body_outline",
+     "opens": "body",
+     "label": {
+      "en": "Body",
+      "es": "Cuerpo",
+      "fr": "Corps",
+      "pt": "Corpo"
+     }
+    },
+    {
+     "id": "folder-places",
+     "class": "folder",
+     "symbol": "m_house",
+     "opens": "places",
+     "label": {
+      "en": "Places",
+      "es": "Lugares",
+      "fr": "Lieux",
+      "pt": "Lugares"
+     }
+    },
+    {
+     "id": "folder-play",
+     "class": "folder",
+     "symbol": "m_toys",
+     "opens": "play",
+     "label": {
+      "en": "Play",
+      "es": "Juegos",
+      "fr": "Jeux",
+      "pt": "Brincar"
+     }
+    },
+    {
+     "id": "folder-clothes",
+     "class": "folder",
+     "symbol": "m_clothes_generic",
+     "opens": "clothes",
+     "label": {
+      "en": "Clothes",
+      "es": "Ropa",
+      "fr": "Vêtements",
+      "pt": "Roupas"
+     }
+    },
+    {
+     "id": "folder-animals",
+     "class": "folder",
+     "symbol": "o_1f43e",
+     "opens": "animals",
+     "label": {
+      "en": "Animals",
+      "es": "Animales",
+      "fr": "Animaux",
+      "pt": "Animais"
+     }
+    },
+    {
+     "id": "folder-school",
+     "class": "folder",
+     "symbol": "m_school",
+     "opens": "school",
+     "label": {
+      "en": "School",
+      "es": "Escuela",
+      "fr": "École",
+      "pt": "Escola"
+     }
+    },
+    {
+     "id": "folder-actions",
+     "class": "folder",
+     "symbol": "m_run_verb",
+     "opens": "actions",
+     "label": {
+      "en": "Actions",
+      "es": "Acciones",
+      "fr": "Actions",
+      "pt": "Ações"
+     }
+    }
+   ]
+  },
+  {
+   "id": "social",
+   "name": {
+    "en": "Chat",
+    "es": "Charla",
+    "fr": "Discuter",
+    "pt": "Conversa"
+   },
+   "cells": [
+    {
+     "id": "hello",
+     "class": "social",
+     "symbol": "m_hello",
+     "label": {
+      "en": "hello",
+      "es": "hola",
+      "fr": "bonjour",
+      "pt": "olá"
+     }
+    },
+    {
+     "id": "goodbye",
+     "class": "social",
+     "symbol": "o_1f44b",
+     "label": {
+      "en": "goodbye",
+      "es": "adiós",
+      "fr": "au revoir",
+      "pt": "tchau"
+     }
+    },
+    {
+     "id": "please",
+     "class": "social",
+     "symbol": "o_1f97a",
+     "label": {
+      "en": "please",
+      "es": "por favor",
+      "fr": "s'il te plaît",
+      "pt": "por favor"
+     }
+    },
+    {
+     "id": "thanks",
+     "class": "social",
+     "symbol": "o_1f64f",
+     "label": {
+      "en": "thank you",
+      "es": "gracias",
+      "fr": "merci",
+      "pt": "obrigado"
+     }
+    },
+    {
+     "id": "sorry",
+     "class": "social",
+     "symbol": "o_1f614",
+     "label": {
+      "en": "sorry",
+      "es": "perdón",
+      "fr": "pardon",
+      "pt": "desculpa"
+     }
+    },
+    {
+     "id": "wait",
+     "class": "social",
+     "symbol": "o_23f3",
+     "label": {
+      "en": "wait",
+      "es": "esperar",
+      "fr": "attendre",
+      "pt": "esperar"
+     }
+    },
+    {
+     "id": "again",
+     "class": "social",
+     "symbol": "o_1f501",
+     "label": {
+      "en": "again",
+      "es": "otra vez",
+      "fr": "encore une fois",
+      "pt": "de novo"
+     }
+    },
+    {
+     "id": "my-turn",
+     "class": "social",
+     "symbol": "o_261d",
+     "label": {
+      "en": "my turn",
+      "es": "mi turno",
+      "fr": "à moi",
+      "pt": "minha vez"
+     }
+    },
+    {
+     "id": "your-turn",
+     "class": "social",
+     "symbol": "o_1faf4",
+     "label": {
+      "en": "your turn",
+      "es": "tu turno",
+      "fr": "à toi",
+      "pt": "sua vez"
+     }
+    },
+    {
+     "id": "dont-know",
+     "class": "social",
+     "symbol": "o_1f937",
+     "label": {
+      "en": "I don't know",
+      "es": "no sé",
+      "fr": "je ne sais pas",
+      "pt": "não sei"
+     }
+    },
+    {
+     "id": "ok",
+     "class": "social",
+     "symbol": "o_1f44c",
+     "label": {
+      "en": "OK",
+      "es": "está bien",
+      "fr": "d'accord",
+      "pt": "ok"
+     }
+    },
+    {
+     "id": "love-you",
+     "class": "social",
+     "symbol": "o_1f91f",
+     "label": {
+      "en": "I love you",
+      "es": "te quiero",
+      "fr": "je t'aime",
+      "pt": "eu te amo"
+     }
+    },
+    {
+     "id": "how-are-you",
+     "class": "social",
+     "symbol": "o_1f642",
+     "label": {
+      "en": "how are you?",
+      "es": "¿cómo estás?",
+      "fr": "ça va ?",
+      "pt": "como você está?"
+     }
+    },
+    {
+     "id": "break",
+     "class": "social",
+     "symbol": "o_1f6cb",
+     "label": {
+      "en": "I need a break",
+      "es": "necesito un descanso",
+      "fr": "j'ai besoin d'une pause",
+      "pt": "preciso de uma pausa"
+     }
+    },
+    {
+     "id": "come-here",
+     "class": "social",
+     "symbol": "m_come_verb",
+     "label": {
+      "en": "come here",
+      "es": "ven aquí",
+      "fr": "viens ici",
+      "pt": "vem aqui"
+     }
+    },
+    {
+     "id": "funny",
+     "class": "social",
+     "symbol": "o_1f602",
+     "label": {
+      "en": "that's funny",
+      "es": "¡qué gracioso!",
+      "fr": "c'est drôle",
+      "pt": "que engraçado"
+     }
+    }
+   ]
+  },
+  {
+   "id": "feelings",
+   "name": {
+    "en": "Feelings",
+    "es": "Emociones",
+    "fr": "Émotions",
+    "pt": "Sentimentos"
+   },
+   "cells": [
+    {
+     "id": "happy",
+     "class": "describe",
+     "symbol": "o_1f600",
+     "label": {
+      "en": "happy",
+      "es": "feliz",
+      "fr": "content",
+      "pt": "feliz"
+     }
+    },
+    {
+     "id": "sad",
+     "class": "describe",
+     "symbol": "o_1f622",
+     "label": {
+      "en": "sad",
+      "es": "triste",
+      "fr": "triste",
+      "pt": "triste"
+     }
+    },
+    {
+     "id": "angry",
+     "class": "describe",
+     "symbol": "o_1f620",
+     "label": {
+      "en": "angry",
+      "es": "enojado",
+      "fr": "en colère",
+      "pt": "bravo"
+     }
+    },
+    {
+     "id": "scared",
+     "class": "describe",
+     "symbol": "o_1f628",
+     "label": {
+      "en": "scared",
+      "es": "asustado",
+      "fr": "peur",
+      "pt": "com medo"
+     }
+    },
+    {
+     "id": "tired",
+     "class": "describe",
+     "symbol": "o_1f634",
+     "label": {
+      "en": "tired",
+      "es": "cansado",
+      "fr": "fatigué",
+      "pt": "cansado"
+     }
+    },
+    {
+     "id": "sick",
+     "class": "describe",
+     "symbol": "o_1f912",
+     "label": {
+      "en": "sick",
+      "es": "enfermo",
+      "fr": "malade",
+      "pt": "doente"
+     }
+    },
+    {
+     "id": "hurt",
+     "class": "describe",
+     "symbol": "o_1f915",
+     "label": {
+      "en": "hurt",
+      "es": "lastimado",
+      "fr": "blessé",
+      "pt": "machucado"
+     }
+    },
+    {
+     "id": "bored",
+     "class": "describe",
+     "symbol": "o_1f611",
+     "label": {
+      "en": "bored",
+      "es": "aburrido",
+      "fr": "je m'ennuie",
+      "pt": "entediado"
+     }
+    },
+    {
+     "id": "excited",
+     "class": "describe",
+     "symbol": "o_1f929",
+     "label": {
+      "en": "excited",
+      "es": "emocionado",
+      "fr": "enthousiaste",
+      "pt": "animado"
+     }
+    },
+    {
+     "id": "calm",
+     "class": "describe",
+     "symbol": "o_1f60c",
+     "label": {
+      "en": "calm",
+      "es": "tranquilo",
+      "fr": "calme",
+      "pt": "calmo"
+     }
+    },
+    {
+     "id": "confused",
+     "class": "describe",
+     "symbol": "o_1f615",
+     "label": {
+      "en": "confused",
+      "es": "confundido",
+      "fr": "confus",
+      "pt": "confuso"
+     }
+    },
+    {
+     "id": "worried",
+     "class": "describe",
+     "symbol": "o_1f61f",
+     "label": {
+      "en": "worried",
+      "es": "preocupado",
+      "fr": "inquiet",
+      "pt": "preocupado"
+     }
+    },
+    {
+     "id": "frustrated",
+     "class": "describe",
+     "symbol": "o_1f624",
+     "label": {
+      "en": "frustrated",
+      "es": "frustrado",
+      "fr": "frustré",
+      "pt": "frustrado"
+     }
+    },
+    {
+     "id": "silly",
+     "class": "describe",
+     "symbol": "o_1f92a",
+     "label": {
+      "en": "silly",
+      "es": "chistoso",
+      "fr": "rigolo",
+      "pt": "bobo"
+     }
+    },
+    {
+     "id": "hungry",
+     "class": "describe",
+     "symbol": "m_hungry",
+     "label": {
+      "en": "hungry",
+      "es": "hambre",
+      "fr": "faim",
+      "pt": "fome"
+     }
+    },
+    {
+     "id": "thirsty",
+     "class": "describe",
+     "symbol": "m_thirsty",
+     "label": {
+      "en": "thirsty",
+      "es": "sed",
+      "fr": "soif",
+      "pt": "sede"
+     }
+    },
+    {
+     "id": "hot",
+     "class": "describe",
+     "symbol": "o_1f975",
+     "label": {
+      "en": "hot",
+      "es": "calor",
+      "fr": "chaud",
+      "pt": "calor"
+     }
+    },
+    {
+     "id": "cold",
+     "class": "describe",
+     "symbol": "o_1f976",
+     "label": {
+      "en": "cold",
+      "es": "frío",
+      "fr": "froid",
+      "pt": "frio"
+     }
+    },
+    {
+     "id": "too-loud",
+     "class": "describe",
+     "symbol": "o_1f649",
+     "label": {
+      "en": "too loud",
+      "es": "mucho ruido",
+      "fr": "trop de bruit",
+      "pt": "muito barulho"
+     }
+    }
+   ]
+  },
+  {
+   "id": "people",
+   "name": {
+    "en": "People",
+    "es": "Personas",
+    "fr": "Personnes",
+    "pt": "Pessoas"
+   },
+   "cells": [
+    {
+     "id": "mom",
+     "class": "people",
+     "symbol": "m_mum_parent",
+     "label": {
+      "en": "mom",
+      "es": "mamá",
+      "fr": "maman",
+      "pt": "mamãe"
+     }
+    },
+    {
+     "id": "dad",
+     "class": "people",
+     "symbol": "m_dad_parent",
+     "label": {
+      "en": "dad",
+      "es": "papá",
+      "fr": "papa",
+      "pt": "papai"
+     }
+    },
+    {
+     "id": "brother",
+     "class": "people",
+     "symbol": "m_brother",
+     "label": {
+      "en": "brother",
+      "es": "hermano",
+      "fr": "frère",
+      "pt": "irmão"
+     }
+    },
+    {
+     "id": "sister",
+     "class": "people",
+     "symbol": "m_sister",
+     "label": {
+      "en": "sister",
+      "es": "hermana",
+      "fr": "sœur",
+      "pt": "irmã"
+     }
+    },
+    {
+     "id": "grandma",
+     "class": "people",
+     "symbol": "m_grandmother",
+     "label": {
+      "en": "grandma",
+      "es": "abuela",
+      "fr": "mamie",
+      "pt": "vovó"
+     }
+    },
+    {
+     "id": "grandpa",
+     "class": "people",
+     "symbol": "m_grandfather",
+     "label": {
+      "en": "grandpa",
+      "es": "abuelo",
+      "fr": "papy",
+      "pt": "vovô"
+     }
+    },
+    {
+     "id": "baby",
+     "class": "people",
+     "symbol": "m_baby",
+     "label": {
+      "en": "baby",
+      "es": "bebé",
+      "fr": "bébé",
+      "pt": "bebê"
+     }
+    },
+    {
+     "id": "family",
+     "class": "people",
+     "symbol": "m_family",
+     "label": {
+      "en": "family",
+      "es": "familia",
+      "fr": "famille",
+      "pt": "família"
+     }
+    },
+    {
+     "id": "friend",
+     "class": "people",
+     "symbol": "o_1f9d1_200d_1f91d_200d_1f9d1",
+     "label": {
+      "en": "friend",
+      "es": "amigo",
+      "fr": "ami",
+      "pt": "amigo"
+     }
+    },
+    {
+     "id": "teacher",
+     "class": "people",
+     "symbol": "o_1f9d1_200d_1f3eb",
+     "label": {
+      "en": "teacher",
+      "es": "maestro",
+      "fr": "prof",
+      "pt": "professor"
+     }
+    },
+    {
+     "id": "doctor",
+     "class": "people",
+     "symbol": "o_1f9d1_200d_2695_fe0f",
+     "label": {
+      "en": "doctor",
+      "es": "doctor",
+      "fr": "docteur",
+      "pt": "médico"
+     }
+    },
+    {
+     "id": "he",
+     "class": "people",
+     "symbol": "o_1f468",
+     "label": {
+      "en": "he",
+      "es": "él",
+      "fr": "il",
+      "pt": "ele"
+     }
+    },
+    {
+     "id": "she",
+     "class": "people",
+     "symbol": "o_1f469",
+     "label": {
+      "en": "she",
+      "es": "ella",
+      "fr": "elle",
+      "pt": "ela"
+     }
+    },
+    {
+     "id": "we",
+     "class": "people",
+     "symbol": "o_1f46b",
+     "label": {
+      "en": "we",
+      "es": "nosotros",
+      "fr": "nous",
+      "pt": "nós"
+     }
+    },
+    {
+     "id": "they",
+     "class": "people",
+     "symbol": "o_1f465",
+     "label": {
+      "en": "they",
+      "es": "ellos",
+      "fr": "ils",
+      "pt": "eles"
+     }
+    },
+    {
+     "id": "boy",
+     "class": "people",
+     "symbol": "o_1f466",
+     "label": {
+      "en": "boy",
+      "es": "niño",
+      "fr": "garçon",
+      "pt": "menino"
+     }
+    },
+    {
+     "id": "girl",
+     "class": "people",
+     "symbol": "o_1f467",
+     "label": {
+      "en": "girl",
+      "es": "niña",
+      "fr": "fille",
+      "pt": "menina"
+     }
+    }
+   ]
+  },
+  {
+   "id": "food",
+   "name": {
+    "en": "Food",
+    "es": "Comida",
+    "fr": "Nourriture",
+    "pt": "Comida"
+   },
+   "cells": [
+    {
+     "id": "apple",
+     "class": "thing",
+     "symbol": "o_1f34e",
+     "label": {
+      "en": "apple",
+      "es": "manzana",
+      "fr": "pomme",
+      "pt": "maçã"
+     }
+    },
+    {
+     "id": "banana",
+     "class": "thing",
+     "symbol": "o_1f34c",
+     "label": {
+      "en": "banana",
+      "es": "plátano",
+      "fr": "banane",
+      "pt": "banana"
+     }
+    },
+    {
+     "id": "orange",
+     "class": "thing",
+     "symbol": "o_1f34a",
+     "label": {
+      "en": "orange",
+      "es": "naranja",
+      "fr": "orange",
+      "pt": "laranja"
+     }
+    },
+    {
+     "id": "grapes",
+     "class": "thing",
+     "symbol": "o_1f347",
+     "label": {
+      "en": "grapes",
+      "es": "uvas",
+      "fr": "raisin",
+      "pt": "uva"
+     }
+    },
+    {
+     "id": "strawberry",
+     "class": "thing",
+     "symbol": "o_1f353",
+     "label": {
+      "en": "strawberry",
+      "es": "fresa",
+      "fr": "fraise",
+      "pt": "morango"
+     }
+    },
+    {
+     "id": "bread",
+     "class": "thing",
+     "symbol": "o_1f35e",
+     "label": {
+      "en": "bread",
+      "es": "pan",
+      "fr": "pain",
+      "pt": "pão"
+     }
+    },
+    {
+     "id": "sandwich",
+     "class": "thing",
+     "symbol": "o_1f96a",
+     "label": {
+      "en": "sandwich",
+      "es": "sándwich",
+      "fr": "sandwich",
+      "pt": "sanduíche"
+     }
+    },
+    {
+     "id": "pizza",
+     "class": "thing",
+     "symbol": "o_1f355",
+     "label": {
+      "en": "pizza",
+      "es": "pizza",
+      "fr": "pizza",
+      "pt": "pizza"
+     }
+    },
+    {
+     "id": "rice",
+     "class": "thing",
+     "symbol": "o_1f35a",
+     "label": {
+      "en": "rice",
+      "es": "arroz",
+      "fr": "riz",
+      "pt": "arroz"
+     }
+    },
+    {
+     "id": "pasta",
+     "class": "thing",
+     "symbol": "o_1f35d",
+     "label": {
+      "en": "pasta",
+      "es": "pasta",
+      "fr": "pâtes",
+      "pt": "macarrão"
+     }
+    },
+    {
+     "id": "chicken-food",
+     "class": "thing",
+     "symbol": "o_1f357",
+     "label": {
+      "en": "chicken",
+      "es": "pollo",
+      "fr": "poulet",
+      "pt": "frango"
+     }
+    },
+    {
+     "id": "egg",
+     "class": "thing",
+     "symbol": "o_1f95a",
+     "label": {
+      "en": "egg",
+      "es": "huevo",
+      "fr": "œuf",
+      "pt": "ovo"
+     }
+    },
+    {
+     "id": "cheese",
+     "class": "thing",
+     "symbol": "o_1f9c0",
+     "label": {
+      "en": "cheese",
+      "es": "queso",
+      "fr": "fromage",
+      "pt": "queijo"
+     }
+    },
+    {
+     "id": "yogurt",
+     "class": "thing",
+     "symbol": "m_yogurt",
+     "label": {
+      "en": "yogurt",
+      "es": "yogur",
+      "fr": "yaourt",
+      "pt": "iogurte"
+     }
+    },
+    {
+     "id": "cereal",
+     "class": "thing",
+     "symbol": "o_1f963",
+     "label": {
+      "en": "cereal",
+      "es": "cereal",
+      "fr": "céréales",
+      "pt": "cereal"
+     }
+    },
+    {
+     "id": "cookie",
+     "class": "thing",
+     "symbol": "o_1f36a",
+     "label": {
+      "en": "cookie",
+      "es": "galleta",
+      "fr": "biscuit",
+      "pt": "biscoito"
+     }
+    },
+    {
+     "id": "fries",
+     "class": "thing",
+     "symbol": "o_1f35f",
+     "label": {
+      "en": "fries",
+      "es": "papas fritas",
+      "fr": "frites",
+      "pt": "batata frita"
+     }
+    },
+    {
+     "id": "carrot",
+     "class": "thing",
+     "symbol": "o_1f955",
+     "label": {
+      "en": "carrot",
+      "es": "zanahoria",
+      "fr": "carotte",
+      "pt": "cenoura"
+     }
+    },
+    {
+     "id": "ice-cream",
+     "class": "thing",
+     "symbol": "o_1f366",
+     "label": {
+      "en": "ice cream",
+      "es": "helado",
+      "fr": "glace",
+      "pt": "sorvete"
+     }
+    },
+    {
+     "id": "cake",
+     "class": "thing",
+     "symbol": "o_1f370",
+     "label": {
+      "en": "cake",
+      "es": "pastel",
+      "fr": "gâteau",
+      "pt": "bolo"
+     }
+    },
+    {
+     "id": "soup",
+     "class": "thing",
+     "symbol": "m_soup",
+     "label": {
+      "en": "soup",
+      "es": "sopa",
+      "fr": "soupe",
+      "pt": "sopa"
+     }
+    },
+    {
+     "id": "snack",
+     "class": "thing",
+     "symbol": "o_1f37f",
+     "label": {
+      "en": "snack",
+      "es": "merienda",
+      "fr": "goûter",
+      "pt": "lanche"
+     }
+    },
+    {
+     "id": "breakfast",
+     "class": "thing",
+     "symbol": "m_breakfast_1",
+     "label": {
+      "en": "breakfast",
+      "es": "desayuno",
+      "fr": "petit-déjeuner",
+      "pt": "café da manhã"
+     }
+    },
+    {
+     "id": "lunch",
+     "class": "thing",
+     "symbol": "m_lunch_1",
+     "label": {
+      "en": "lunch",
+      "es": "almuerzo",
+      "fr": "déjeuner",
+      "pt": "almoço"
+     }
+    },
+    {
+     "id": "dinner",
+     "class": "thing",
+     "symbol": "m_dinner",
+     "label": {
+      "en": "dinner",
+      "es": "cena",
+      "fr": "dîner",
+      "pt": "jantar"
+     }
+    }
+   ]
+  },
+  {
+   "id": "drinks",
+   "name": {
+    "en": "Drinks",
+    "es": "Bebidas",
+    "fr": "Boissons",
+    "pt": "Bebidas"
+   },
+   "cells": [
+    {
+     "id": "water",
+     "class": "thing",
+     "symbol": "m_water",
+     "label": {
+      "en": "water",
+      "es": "agua",
+      "fr": "eau",
+      "pt": "água"
+     }
+    },
+    {
+     "id": "milk",
+     "class": "thing",
+     "symbol": "o_1f95b",
+     "label": {
+      "en": "milk",
+      "es": "leche",
+      "fr": "lait",
+      "pt": "leite"
+     }
+    },
+    {
+     "id": "juice",
+     "class": "thing",
+     "symbol": "o_1f9c3",
+     "label": {
+      "en": "juice",
+      "es": "jugo",
+      "fr": "jus",
+      "pt": "suco"
+     }
+    },
+    {
+     "id": "hot-chocolate",
+     "class": "thing",
+     "symbol": "m_hot_chocolate",
+     "label": {
+      "en": "hot chocolate",
+      "es": "chocolate caliente",
+      "fr": "chocolat chaud",
+      "pt": "chocolate quente"
+     }
+    },
+    {
+     "id": "milkshake",
+     "class": "thing",
+     "symbol": "m_milkshake",
+     "label": {
+      "en": "milkshake",
+      "es": "batido",
+      "fr": "milk-shake",
+      "pt": "milk-shake"
+     }
+    },
+    {
+     "id": "tea",
+     "class": "thing",
+     "symbol": "o_1fad6",
+     "label": {
+      "en": "tea",
+      "es": "té",
+      "fr": "thé",
+      "pt": "chá"
+     }
+    }
+   ]
+  },
+  {
+   "id": "body",
+   "name": {
+    "en": "Body",
+    "es": "Cuerpo",
+    "fr": "Corps",
+    "pt": "Corpo"
+   },
+   "cells": [
+    {
+     "id": "head",
+     "class": "thing",
+     "symbol": "m_head",
+     "label": {
+      "en": "head",
+      "es": "cabeza",
+      "fr": "tête",
+      "pt": "cabeça"
+     }
+    },
+    {
+     "id": "eyes",
+     "class": "thing",
+     "symbol": "m_eyes",
+     "label": {
+      "en": "eyes",
+      "es": "ojos",
+      "fr": "yeux",
+      "pt": "olhos"
+     }
+    },
+    {
+     "id": "ears",
+     "class": "thing",
+     "symbol": "m_ear",
+     "label": {
+      "en": "ears",
+      "es": "orejas",
+      "fr": "oreilles",
+      "pt": "orelhas"
+     }
+    },
+    {
+     "id": "nose",
+     "class": "thing",
+     "symbol": "o_1f443",
+     "label": {
+      "en": "nose",
+      "es": "nariz",
+      "fr": "nez",
+      "pt": "nariz"
+     }
+    },
+    {
+     "id": "mouth",
+     "class": "thing",
+     "symbol": "m_mouth",
+     "label": {
+      "en": "mouth",
+      "es": "boca",
+      "fr": "bouche",
+      "pt": "boca"
+     }
+    },
+    {
+     "id": "teeth",
+     "class": "thing",
+     "symbol": "m_teeth",
+     "label": {
+      "en": "teeth",
+      "es": "dientes",
+      "fr": "dents",
+      "pt": "dentes"
+     }
+    },
+    {
+     "id": "tummy",
+     "class": "thing",
+     "symbol": "m_stomach",
+     "label": {
+      "en": "tummy",
+      "es": "panza",
+      "fr": "ventre",
+      "pt": "barriga"
+     }
+    },
+    {
+     "id": "arm",
+     "class": "thing",
+     "symbol": "m_arm",
+     "label": {
+      "en": "arm",
+      "es": "brazo",
+      "fr": "bras",
+      "pt": "braço"
+     }
+    },
+    {
+     "id": "hand",
+     "class": "thing",
+     "symbol": "o_270b",
+     "label": {
+      "en": "hand",
+      "es": "mano",
+      "fr": "main",
+      "pt": "mão"
+     }
+    },
+    {
+     "id": "leg",
+     "class": "thing",
+     "symbol": "m_leg",
+     "label": {
+      "en": "leg",
+      "es": "pierna",
+      "fr": "jambe",
+      "pt": "perna"
+     }
+    },
+    {
+     "id": "foot",
+     "class": "thing",
+     "symbol": "m_foot",
+     "label": {
+      "en": "foot",
+      "es": "pie",
+      "fr": "pied",
+      "pt": "pé"
+     }
+    },
+    {
+     "id": "back",
+     "class": "thing",
+     "symbol": "m_back",
+     "label": {
+      "en": "back",
+      "es": "espalda",
+      "fr": "dos",
+      "pt": "costas"
+     }
+    },
+    {
+     "id": "it-hurts",
+     "class": "social",
+     "symbol": "o_1fa79",
+     "label": {
+      "en": "it hurts",
+      "es": "me duele",
+      "fr": "j'ai mal",
+      "pt": "dói"
+     }
+    }
+   ]
+  },
+  {
+   "id": "places",
+   "name": {
+    "en": "Places",
+    "es": "Lugares",
+    "fr": "Lieux",
+    "pt": "Lugares"
+   },
+   "cells": [
+    {
+     "id": "home",
+     "class": "thing",
+     "symbol": "m_house",
+     "label": {
+      "en": "home",
+      "es": "casa",
+      "fr": "maison",
+      "pt": "casa"
+     }
+    },
+    {
+     "id": "school-place",
+     "class": "thing",
+     "symbol": "m_school",
+     "label": {
+      "en": "school",
+      "es": "escuela",
+      "fr": "école",
+      "pt": "escola"
+     }
+    },
+    {
+     "id": "park",
+     "class": "thing",
+     "symbol": "m_play_area",
+     "label": {
+      "en": "park",
+      "es": "parque",
+      "fr": "parc",
+      "pt": "parque"
+     }
+    },
+    {
+     "id": "bath",
+     "class": "thing",
+     "symbol": "o_1f6c1",
+     "label": {
+      "en": "bath",
+      "es": "bañera",
+      "fr": "bain",
+      "pt": "banho"
+     }
+    },
+    {
+     "id": "bedroom",
+     "class": "thing",
+     "symbol": "m_single_bed",
+     "label": {
+      "en": "bedroom",
+      "es": "cuarto",
+      "fr": "chambre",
+      "pt": "quarto"
+     }
+    },
+    {
+     "id": "shop",
+     "class": "thing",
+     "symbol": "m_shop",
+     "label": {
+      "en": "shop",
+      "es": "tienda",
+      "fr": "magasin",
+      "pt": "loja"
+     }
+    },
+    {
+     "id": "car",
+     "class": "thing",
+     "symbol": "o_1f697",
+     "label": {
+      "en": "car",
+      "es": "carro",
+      "fr": "voiture",
+      "pt": "carro"
+     }
+    },
+    {
+     "id": "bus",
+     "class": "thing",
+     "symbol": "o_1f68c",
+     "label": {
+      "en": "bus",
+      "es": "autobús",
+      "fr": "bus",
+      "pt": "ônibus"
+     }
+    },
+    {
+     "id": "outside",
+     "class": "thing",
+     "symbol": "m_outside",
+     "label": {
+      "en": "outside",
+      "es": "afuera",
+      "fr": "dehors",
+      "pt": "lá fora"
+     }
+    },
+    {
+     "id": "hospital",
+     "class": "thing",
+     "symbol": "o_1f3e5",
+     "label": {
+      "en": "hospital",
+      "es": "hospital",
+      "fr": "hôpital",
+      "pt": "hospital"
+     }
+    },
+    {
+     "id": "pool",
+     "class": "thing",
+     "symbol": "o_1f3ca",
+     "label": {
+      "en": "pool",
+      "es": "piscina",
+      "fr": "piscine",
+      "pt": "piscina"
+     }
+    },
+    {
+     "id": "beach",
+     "class": "thing",
+     "symbol": "m_beach",
+     "label": {
+      "en": "beach",
+      "es": "playa",
+      "fr": "plage",
+      "pt": "praia"
+     }
+    },
+    {
+     "id": "garden",
+     "class": "thing",
+     "symbol": "o_1f333",
+     "label": {
+      "en": "garden",
+      "es": "jardín",
+      "fr": "jardin",
+      "pt": "jardim"
+     }
+    }
+   ]
+  },
+  {
+   "id": "play",
+   "name": {
+    "en": "Play",
+    "es": "Juegos",
+    "fr": "Jeux",
+    "pt": "Brincar"
+   },
+   "cells": [
+    {
+     "id": "ball",
+     "class": "thing",
+     "symbol": "m_ball",
+     "label": {
+      "en": "ball",
+      "es": "pelota",
+      "fr": "ballon",
+      "pt": "bola"
+     }
+    },
+    {
+     "id": "blocks",
+     "class": "thing",
+     "symbol": "m_bricks",
+     "label": {
+      "en": "blocks",
+      "es": "bloques",
+      "fr": "cubes",
+      "pt": "blocos"
+     }
+    },
+    {
+     "id": "puzzle",
+     "class": "thing",
+     "symbol": "m_jigsaw_puzzle",
+     "label": {
+      "en": "puzzle",
+      "es": "rompecabezas",
+      "fr": "puzzle",
+      "pt": "quebra-cabeça"
+     }
+    },
+    {
+     "id": "book",
+     "class": "thing",
+     "symbol": "o_1f4d6",
+     "label": {
+      "en": "book",
+      "es": "libro",
+      "fr": "livre",
+      "pt": "livro"
+     }
+    },
+    {
+     "id": "music",
+     "class": "thing",
+     "symbol": "o_1f3b5",
+     "label": {
+      "en": "music",
+      "es": "música",
+      "fr": "musique",
+      "pt": "música"
+     }
+    },
+    {
+     "id": "tv",
+     "class": "thing",
+     "symbol": "o_1f4fa",
+     "label": {
+      "en": "TV",
+      "es": "tele",
+      "fr": "télé",
+      "pt": "TV"
+     }
+    },
+    {
+     "id": "tablet",
+     "class": "thing",
+     "symbol": "m_touch_screen",
+     "label": {
+      "en": "tablet",
+      "es": "tableta",
+      "fr": "tablette",
+      "pt": "tablet"
+     }
+    },
+    {
+     "id": "bubbles",
+     "class": "thing",
+     "symbol": "m_bubbles",
+     "label": {
+      "en": "bubbles",
+      "es": "burbujas",
+      "fr": "bulles",
+      "pt": "bolhas"
+     }
+    },
+    {
+     "id": "swing",
+     "class": "thing",
+     "symbol": "m_swing",
+     "label": {
+      "en": "swing",
+      "es": "columpio",
+      "fr": "balançoire",
+      "pt": "balanço"
+     }
+    },
+    {
+     "id": "slide",
+     "class": "thing",
+     "symbol": "m_slide",
+     "label": {
+      "en": "slide",
+      "es": "tobogán",
+      "fr": "toboggan",
+      "pt": "escorregador"
+     }
+    },
+    {
+     "id": "bike",
+     "class": "thing",
+     "symbol": "o_1f6b2",
+     "label": {
+      "en": "bike",
+      "es": "bici",
+      "fr": "vélo",
+      "pt": "bicicleta"
+     }
+    },
+    {
+     "id": "crayons",
+     "class": "thing",
+     "symbol": "m_crayon",
+     "label": {
+      "en": "crayons",
+      "es": "crayones",
+      "fr": "crayons de cire",
+      "pt": "giz de cera"
+     }
+    },
+    {
+     "id": "game",
+     "class": "thing",
+     "symbol": "o_1f3ae",
+     "label": {
+      "en": "video game",
+      "es": "videojuego",
+      "fr": "jeu vidéo",
+      "pt": "videogame"
+     }
+    },
+    {
+     "id": "doll",
+     "class": "thing",
+     "symbol": "m_doll",
+     "label": {
+      "en": "doll",
+      "es": "muñeca",
+      "fr": "poupée",
+      "pt": "boneca"
+     }
+    },
+    {
+     "id": "toy-car",
+     "class": "thing",
+     "symbol": "m_toy_car",
+     "label": {
+      "en": "toy car",
+      "es": "carrito",
+      "fr": "petite voiture",
+      "pt": "carrinho"
+     }
+    },
+    {
+     "id": "playdough",
+     "class": "thing",
+     "symbol": "m_playdough",
+     "label": {
+      "en": "playdough",
+      "es": "plastilina",
+      "fr": "pâte à modeler",
+      "pt": "massinha"
+     }
+    },
+    {
+     "id": "teddy",
+     "class": "thing",
+     "symbol": "m_teddy_bear",
+     "label": {
+      "en": "teddy",
+      "es": "peluche",
+      "fr": "nounours",
+      "pt": "ursinho"
+     }
+    }
+   ]
+  },
+  {
+   "id": "clothes",
+   "name": {
+    "en": "Clothes",
+    "es": "Ropa",
+    "fr": "Vêtements",
+    "pt": "Roupas"
+   },
+   "cells": [
+    {
+     "id": "t-shirt",
+     "class": "thing",
+     "symbol": "m_t_shirt",
+     "label": {
+      "en": "T-shirt",
+      "es": "camiseta",
+      "fr": "t-shirt",
+      "pt": "camiseta"
+     }
+    },
+    {
+     "id": "pants",
+     "class": "thing",
+     "symbol": "m_trousers",
+     "label": {
+      "en": "pants",
+      "es": "pantalón",
+      "fr": "pantalon",
+      "pt": "calça"
+     }
+    },
+    {
+     "id": "shoes",
+     "class": "thing",
+     "symbol": "m_trainers",
+     "label": {
+      "en": "shoes",
+      "es": "zapatos",
+      "fr": "chaussures",
+      "pt": "sapatos"
+     }
+    },
+    {
+     "id": "socks",
+     "class": "thing",
+     "symbol": "m_socks",
+     "label": {
+      "en": "socks",
+      "es": "calcetines",
+      "fr": "chaussettes",
+      "pt": "meias"
+     }
+    },
+    {
+     "id": "coat",
+     "class": "thing",
+     "symbol": "m_coat",
+     "label": {
+      "en": "coat",
+      "es": "abrigo",
+      "fr": "manteau",
+      "pt": "casaco"
+     }
+    },
+    {
+     "id": "hat",
+     "class": "thing",
+     "symbol": "m_cap",
+     "label": {
+      "en": "hat",
+      "es": "gorra",
+      "fr": "casquette",
+      "pt": "boné"
+     }
+    },
+    {
+     "id": "pajamas",
+     "class": "thing",
+     "symbol": "m_pyjamas",
+     "label": {
+      "en": "pajamas",
+      "es": "pijama",
+      "fr": "pyjama",
+      "pt": "pijama"
+     }
+    },
+    {
+     "id": "dress",
+     "class": "thing",
+     "symbol": "m_dress",
+     "label": {
+      "en": "dress",
+      "es": "vestido",
+      "fr": "robe",
+      "pt": "vestido"
+     }
+    },
+    {
+     "id": "sweater",
+     "class": "thing",
+     "symbol": "m_jumper",
+     "label": {
+      "en": "sweater",
+      "es": "suéter",
+      "fr": "pull",
+      "pt": "suéter"
+     }
+    },
+    {
+     "id": "gloves",
+     "class": "thing",
+     "symbol": "m_gloves",
+     "label": {
+      "en": "gloves",
+      "es": "guantes",
+      "fr": "gants",
+      "pt": "luvas"
+     }
+    },
+    {
+     "id": "get-dressed",
+     "class": "action",
+     "symbol": "m_get_dressed_verb",
+     "label": {
+      "en": "get dressed",
+      "es": "vestirse",
+      "fr": "s'habiller",
+      "pt": "se vestir"
+     }
+    }
+   ]
+  },
+  {
+   "id": "animals",
+   "name": {
+    "en": "Animals",
+    "es": "Animales",
+    "fr": "Animaux",
+    "pt": "Animais"
+   },
+   "cells": [
+    {
+     "id": "dog",
+     "class": "thing",
+     "symbol": "o_1f415",
+     "label": {
+      "en": "dog",
+      "es": "perro",
+      "fr": "chien",
+      "pt": "cachorro"
+     }
+    },
+    {
+     "id": "cat",
+     "class": "thing",
+     "symbol": "o_1f408",
+     "label": {
+      "en": "cat",
+      "es": "gato",
+      "fr": "chat",
+      "pt": "gato"
+     }
+    },
+    {
+     "id": "bird",
+     "class": "thing",
+     "symbol": "o_1f426",
+     "label": {
+      "en": "bird",
+      "es": "pájaro",
+      "fr": "oiseau",
+      "pt": "pássaro"
+     }
+    },
+    {
+     "id": "fish",
+     "class": "thing",
+     "symbol": "o_1f41f",
+     "label": {
+      "en": "fish",
+      "es": "pez",
+      "fr": "poisson",
+      "pt": "peixe"
+     }
+    },
+    {
+     "id": "horse",
+     "class": "thing",
+     "symbol": "o_1f40e",
+     "label": {
+      "en": "horse",
+      "es": "caballo",
+      "fr": "cheval",
+      "pt": "cavalo"
+     }
+    },
+    {
+     "id": "cow",
+     "class": "thing",
+     "symbol": "o_1f404",
+     "label": {
+      "en": "cow",
+      "es": "vaca",
+      "fr": "vache",
+      "pt": "vaca"
+     }
+    },
+    {
+     "id": "pig",
+     "class": "thing",
+     "symbol": "o_1f416",
+     "label": {
+      "en": "pig",
+      "es": "cerdo",
+      "fr": "cochon",
+      "pt": "porco"
+     }
+    },
+    {
+     "id": "hen",
+     "class": "thing",
+     "symbol": "o_1f414",
+     "label": {
+      "en": "chicken",
+      "es": "gallina",
+      "fr": "poule",
+      "pt": "galinha"
+     }
+    },
+    {
+     "id": "duck",
+     "class": "thing",
+     "symbol": "o_1f986",
+     "label": {
+      "en": "duck",
+      "es": "pato",
+      "fr": "canard",
+      "pt": "pato"
+     }
+    },
+    {
+     "id": "rabbit",
+     "class": "thing",
+     "symbol": "o_1f407",
+     "label": {
+      "en": "rabbit",
+      "es": "conejo",
+      "fr": "lapin",
+      "pt": "coelho"
+     }
+    },
+    {
+     "id": "lion",
+     "class": "thing",
+     "symbol": "o_1f981",
+     "label": {
+      "en": "lion",
+      "es": "león",
+      "fr": "lion",
+      "pt": "leão"
+     }
+    },
+    {
+     "id": "elephant",
+     "class": "thing",
+     "symbol": "o_1f418",
+     "label": {
+      "en": "elephant",
+      "es": "elefante",
+      "fr": "éléphant",
+      "pt": "elefante"
+     }
+    },
+    {
+     "id": "monkey",
+     "class": "thing",
+     "symbol": "o_1f412",
+     "label": {
+      "en": "monkey",
+      "es": "mono",
+      "fr": "singe",
+      "pt": "macaco"
+     }
+    },
+    {
+     "id": "bear",
+     "class": "thing",
+     "symbol": "o_1f43b",
+     "label": {
+      "en": "bear",
+      "es": "oso",
+      "fr": "ours",
+      "pt": "urso"
+     }
+    },
+    {
+     "id": "dinosaur",
+     "class": "thing",
+     "symbol": "o_1f995",
+     "label": {
+      "en": "dinosaur",
+      "es": "dinosaurio",
+      "fr": "dinosaure",
+      "pt": "dinossauro"
+     }
+    },
+    {
+     "id": "butterfly",
+     "class": "thing",
+     "symbol": "o_1f98b",
+     "label": {
+      "en": "butterfly",
+      "es": "mariposa",
+      "fr": "papillon",
+      "pt": "borboleta"
+     }
+    }
+   ]
+  },
+  {
+   "id": "school",
+   "name": {
+    "en": "School",
+    "es": "Escuela",
+    "fr": "École",
+    "pt": "Escola"
+   },
+   "cells": [
+    {
+     "id": "teacher-school",
+     "class": "people",
+     "symbol": "o_1f9d1_200d_1f3eb",
+     "label": {
+      "en": "teacher",
+      "es": "maestro",
+      "fr": "prof",
+      "pt": "professor"
+     }
+    },
+    {
+     "id": "book-school",
+     "class": "thing",
+     "symbol": "o_1f4d6",
+     "label": {
+      "en": "book",
+      "es": "libro",
+      "fr": "livre",
+      "pt": "livro"
+     }
+    },
+    {
+     "id": "pencil",
+     "class": "thing",
+     "symbol": "m_pencil",
+     "label": {
+      "en": "pencil",
+      "es": "lápiz",
+      "fr": "crayon",
+      "pt": "lápis"
+     }
+    },
+    {
+     "id": "paper",
+     "class": "thing",
+     "symbol": "m_paper",
+     "label": {
+      "en": "paper",
+      "es": "papel",
+      "fr": "papier",
+      "pt": "papel"
+     }
+    },
+    {
+     "id": "scissors",
+     "class": "thing",
+     "symbol": "m_scissors",
+     "label": {
+      "en": "scissors",
+      "es": "tijeras",
+      "fr": "ciseaux",
+      "pt": "tesoura"
+     }
+    },
+    {
+     "id": "glue",
+     "class": "thing",
+     "symbol": "m_glue_stick",
+     "label": {
+      "en": "glue",
+      "es": "pegamento",
+      "fr": "colle",
+      "pt": "cola"
+     }
+    },
+    {
+     "id": "computer",
+     "class": "thing",
+     "symbol": "m_laptop",
+     "label": {
+      "en": "computer",
+      "es": "computadora",
+      "fr": "ordinateur",
+      "pt": "computador"
+     }
+    },
+    {
+     "id": "backpack",
+     "class": "thing",
+     "symbol": "o_1f392",
+     "label": {
+      "en": "backpack",
+      "es": "mochila",
+      "fr": "cartable",
+      "pt": "mochila"
+     }
+    },
+    {
+     "id": "lunch-box",
+     "class": "thing",
+     "symbol": "m_lunch_box",
+     "label": {
+      "en": "lunch box",
+      "es": "lonchera",
+      "fr": "boîte à repas",
+      "pt": "lancheira"
+     }
+    },
+    {
+     "id": "read",
+     "class": "action",
+     "symbol": "m_read_verb",
+     "label": {
+      "en": "read",
+      "es": "leer",
+      "fr": "lire",
+      "pt": "ler"
+     }
+    },
+    {
+     "id": "write",
+     "class": "action",
+     "symbol": "o_270d",
+     "label": {
+      "en": "write",
+      "es": "escribir",
+      "fr": "écrire",
+      "pt": "escrever"
+     }
+    }
+   ]
+  },
+  {
+   "id": "actions",
+   "name": {
+    "en": "Actions",
+    "es": "Acciones",
+    "fr": "Actions",
+    "pt": "Ações"
+   },
+   "cells": [
+    {
+     "id": "sit",
+     "class": "action",
+     "symbol": "m_sit_verb",
+     "label": {
+      "en": "sit",
+      "es": "sentarse",
+      "fr": "s'asseoir",
+      "pt": "sentar"
+     }
+    },
+    {
+     "id": "stand",
+     "class": "action",
+     "symbol": "m_stand_verb",
+     "label": {
+      "en": "stand up",
+      "es": "levantarse",
+      "fr": "se lever",
+      "pt": "levantar"
+     }
+    },
+    {
+     "id": "walk",
+     "class": "action",
+     "symbol": "m_walk_verb",
+     "label": {
+      "en": "walk",
+      "es": "caminar",
+      "fr": "marcher",
+      "pt": "andar"
+     }
+    },
+    {
+     "id": "run",
+     "class": "action",
+     "symbol": "m_run_verb",
+     "label": {
+      "en": "run",
+      "es": "correr",
+      "fr": "courir",
+      "pt": "correr"
+     }
+    },
+    {
+     "id": "jump",
+     "class": "action",
+     "symbol": "m_jump_verb",
+     "label": {
+      "en": "jump",
+      "es": "saltar",
+      "fr": "sauter",
+      "pt": "pular"
+     }
+    },
+    {
+     "id": "sleep",
+     "class": "action",
+     "symbol": "m_sleep_male_verb",
+     "label": {
+      "en": "sleep",
+      "es": "dormir",
+      "fr": "dormir",
+      "pt": "dormir"
+     }
+    },
+    {
+     "id": "wash-hands",
+     "class": "action",
+     "symbol": "m_wash_hands_verb",
+     "label": {
+      "en": "wash hands",
+      "es": "lavarse las manos",
+      "fr": "se laver les mains",
+      "pt": "lavar as mãos"
+     }
+    },
+    {
+     "id": "brush-teeth",
+     "class": "action",
+     "symbol": "m_brush_teeth_verb",
+     "label": {
+      "en": "brush teeth",
+      "es": "cepillarse los dientes",
+      "fr": "se brosser les dents",
+      "pt": "escovar os dentes"
+     }
+    },
+    {
+     "id": "draw",
+     "class": "action",
+     "symbol": "m_draw_verb",
+     "label": {
+      "en": "draw",
+      "es": "dibujar",
+      "fr": "dessiner",
+      "pt": "desenhar"
+     }
+    },
+    {
+     "id": "sing",
+     "class": "action",
+     "symbol": "m_sing_verb",
+     "label": {
+      "en": "sing",
+      "es": "cantar",
+      "fr": "chanter",
+      "pt": "cantar"
+     }
+    },
+    {
+     "id": "dance",
+     "class": "action",
+     "symbol": "m_dance_verb",
+     "label": {
+      "en": "dance",
+      "es": "bailar",
+      "fr": "danser",
+      "pt": "dançar"
+     }
+    },
+    {
+     "id": "swim",
+     "class": "action",
+     "symbol": "m_swim_verb",
+     "label": {
+      "en": "swim",
+      "es": "nadar",
+      "fr": "nager",
+      "pt": "nadar"
+     }
+    },
+    {
+     "id": "come",
+     "class": "action",
+     "symbol": "m_come_verb",
+     "label": {
+      "en": "come",
+      "es": "venir",
+      "fr": "venir",
+      "pt": "vir"
+     }
+    },
+    {
+     "id": "give",
+     "class": "action",
+     "symbol": "m_give_verb",
+     "label": {
+      "en": "give",
+      "es": "dar",
+      "fr": "donner",
+      "pt": "dar"
+     }
+    },
+    {
+     "id": "put",
+     "class": "action",
+     "symbol": "m_put_verb",
+     "label": {
+      "en": "put",
+      "es": "poner",
+      "fr": "mettre",
+      "pt": "colocar"
+     }
+    },
+    {
+     "id": "push",
+     "class": "action",
+     "symbol": "m_push_verb",
+     "label": {
+      "en": "push",
+      "es": "empujar",
+      "fr": "pousser",
+      "pt": "empurrar"
+     }
+    },
+    {
+     "id": "pull",
+     "class": "action",
+     "symbol": "m_pull_verb",
+     "label": {
+      "en": "pull",
+      "es": "jalar",
+      "fr": "tirer",
+      "pt": "puxar"
+     }
+    },
+    {
+     "id": "hug",
+     "class": "action",
+     "symbol": "m_hug_verb",
+     "label": {
+      "en": "hug",
+      "es": "abrazar",
+      "fr": "câliner",
+      "pt": "abraçar"
+     }
+    },
+    {
+     "id": "listen",
+     "class": "action",
+     "symbol": "m_hear_verb",
+     "label": {
+      "en": "listen",
+      "es": "escuchar",
+      "fr": "écouter",
+      "pt": "ouvir"
+     }
+    },
+    {
+     "id": "make",
+     "class": "action",
+     "symbol": "m_make_verb",
+     "label": {
+      "en": "make",
+      "es": "hacer",
+      "fr": "faire",
+      "pt": "fazer"
+     }
+    },
+    {
+     "id": "cook",
+     "class": "action",
+     "symbol": "m_cook_verb",
+     "label": {
+      "en": "cook",
+      "es": "cocinar",
+      "fr": "cuisiner",
+      "pt": "cozinhar"
+     }
+    },
+    {
+     "id": "build",
+     "class": "action",
+     "symbol": "m_build_verb",
+     "label": {
+      "en": "build",
+      "es": "construir",
+      "fr": "construire",
+      "pt": "construir"
+     }
+    },
+    {
+     "id": "clean-up",
+     "class": "action",
+     "symbol": "m_tidy_up_verb",
+     "label": {
+      "en": "clean up",
+      "es": "ordenar",
+      "fr": "ranger",
+      "pt": "arrumar"
+     }
+    },
+    {
+     "id": "turn",
+     "class": "action",
+     "symbol": "o_1f504",
+     "label": {
+      "en": "turn",
+      "es": "girar",
+      "fr": "tourner",
+      "pt": "virar"
+     }
+    }
+   ]
+  }
+ ]
+}
